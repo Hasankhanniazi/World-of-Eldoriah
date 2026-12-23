@@ -315,7 +315,7 @@ Items still requiring design or implementation decisions include:
 - Character level cap, XP curve and skill formulas.
 - Exact spell lists, mana rules and class access.
 - Combat controls, enemy roster, stamina/health balance and defeat penalty.
-- Item stack limits, exact backpack slot counts and backpack upgrades.
+- Exact numerical stack limits by item type, backpack slot counts and backpack upgrade progression.
 - Exact equipment stats and how quality affects them.
 - House storage technical limits and property/shop purchasing details.
 - Crafting recipes, gathering rates, shop restock rules and economic balance.
