@@ -77,3 +77,21 @@ test("virtual joystick moves the player and releases cleanly", async ({ page }) 
   await page.mouse.up();
   await expect.poll(() => page.evaluate(() => window.__ELDORIAH_TEST__.snapshot().joystick.active)).toBe(false);
 });
+
+
+test("portrait suggests landscape while keeping the game responsive", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".orientation-hint")).toBeVisible();
+  await expect(page.locator("#game-canvas")).toBeVisible();
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator(".orientation-hint")).toBeHidden();
+  await expect(page.locator("#game-canvas")).toBeVisible();
+
+  const dimensions = await page.locator("#game-canvas").evaluate(canvas => {
+    const rect = canvas.getBoundingClientRect();
+    return { width: rect.width, height: rect.height, ratio: rect.width / rect.height };
+  });
+  expect(dimensions.ratio).toBeCloseTo(16 / 9, 1);
+});
