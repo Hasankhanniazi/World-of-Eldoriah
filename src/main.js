@@ -12,6 +12,8 @@
 
   const WIDTH = 480;
   const HEIGHT = 270;
+  const WORLD_WIDTH = 960;
+  const WORLD_HEIGHT = 540;
   const TILE = 16;
   const PLAYER_WIDTH = 20;
   const PLAYER_HEIGHT = 21;
@@ -40,9 +42,9 @@
   }
 
   function drawGround() {
-    rect(0, 0, WIDTH, HEIGHT, palette.grass);
-    for (let y = 0; y < HEIGHT; y += TILE) {
-      for (let x = 0; x < WIDTH; x += TILE) {
+    rect(0, 0, WORLD_WIDTH, WORLD_HEIGHT, palette.grass);
+    for (let y = 0; y < WORLD_HEIGHT; y += TILE) {
+      for (let x = 0; x < WORLD_WIDTH; x += TILE) {
         const variation = ((x / TILE) * 7 + (y / TILE) * 11) % 5;
         if (variation === 0) rect(x + 3, y + 5, 2, 2, palette.grassLight);
         if (variation === 2) rect(x + 11, y + 10, 2, 2, palette.grassDark);
@@ -59,7 +61,16 @@
       [224, 158, 90, 28],
       [250, 132, 86, 24],
       [282, 104, 82, 26],
-      [310, 78, 78, 26]
+      [310, 78, 78, 26],
+      [350, 65, 90, 26],
+      [420, 55, 90, 26],
+      [500, 48, 100, 26],
+      [580, 42, 100, 26],
+      [660, 35, 110, 26],
+      [730, 30, 100, 26],
+      [220, 270, 82, 28],
+      [205, 298, 28, 82],
+      [190, 370, 28, 90]
     ];
     for (const [x, y, w, h] of sections) {
       rect(x, y, w, h, palette.pathDark);
@@ -104,6 +115,7 @@
   }
 
   const player = { x: 232, y: 207 };
+  const camera = { x: 0, y: 0 };
   const keys = Object.create(null);
   let destination = null;
   let lastFrame = 0;
@@ -124,7 +136,17 @@
     { x: 422, y: 233, w: 22, h: 20 },
     { x: 459, y: 197, w: 18, h: 17 },
     { x: 344, y: 238, w: 17, h: 15 },
-    { x: 293, y: 190, w: 22, h: 18 }
+    { x: 293, y: 190, w: 22, h: 18 },
+    { x: 535, y: 112, w: 58, h: 36 },
+    { x: 690, y: 165, w: 58, h: 36 },
+    { x: 805, y: 72, w: 58, h: 36 },
+    { x: 610, y: 365, w: 46, h: 28 },
+    { x: 450, y: 300, w: 22, h: 20 },
+    { x: 500, y: 255, w: 22, h: 20 },
+    { x: 755, y: 280, w: 22, h: 20 },
+    { x: 875, y: 220, w: 22, h: 20 },
+    { x: 850, y: 440, w: 22, h: 20 },
+    { x: 380, y: 450, w: 22, h: 20 }
   ];
 
   function playerBox(x = player.x, y = player.y) {
@@ -138,7 +160,7 @@
 
   function canMoveTo(x, y) {
     const box = playerBox(x, y);
-    if (box.x < 0 || box.y < 0 || box.x + box.w > WIDTH || box.y + box.h > HEIGHT) {
+    if (box.x < 0 || box.y < 0 || box.x + box.w > WORLD_WIDTH || box.y + box.h > WORLD_HEIGHT) {
       return false;
     }
     return !obstacles.some(obstacle => overlaps(box, obstacle));
@@ -215,8 +237,18 @@
     context.fillRect(destination.x - 1, destination.y - 1, 2, 2);
   }
 
+  function updateCamera() {
+    // Keep the player comfortably inside the viewport, then scroll the world.
+    const targetX = player.x + PLAYER_WIDTH - WIDTH * 0.9;
+    const targetY = player.y + PLAYER_HEIGHT - HEIGHT * 0.9;
+    camera.x = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, targetX));
+    camera.y = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, targetY));
+  }
+
   function drawScene() {
     context.imageSmoothingEnabled = false;
+    context.save();
+    context.translate(-Math.round(camera.x), -Math.round(camera.y));
     drawGround();
     drawPath();
 
@@ -245,24 +277,40 @@
     drawTree(458, 177, 0.9);
     drawTree(342, 220, 0.8);
 
+    // Additional landmarks make the test meadow large enough to explore.
+    drawHouse(532, 112, 1);
+    drawHouse(687, 165, 1);
+    drawHouse(802, 72, 1);
+    drawHouse(608, 365, 0.78);
+    drawTree(445, 275, 1.15);
+    drawTree(495, 230, 1);
+    drawTree(750, 255, 1.2);
+    drawTree(870, 195, 1.1);
+    drawTree(845, 415, 1.2);
+    drawTree(375, 425, 1.1);
+    drawTree(555, 470, 1.2);
+    drawTree(710, 475, 1.1);
+    drawTree(915, 330, 1.15);
+
     drawSign(293, 177);
     drawDestination();
     drawPlayer();
+    context.restore();
   }
 
   function canvasPoint(event) {
     const bounds = canvas.getBoundingClientRect();
     return {
-      x: (event.clientX - bounds.left) * WIDTH / bounds.width,
-      y: (event.clientY - bounds.top) * HEIGHT / bounds.height
+      x: (event.clientX - bounds.left) * WIDTH / bounds.width + camera.x,
+      y: (event.clientY - bounds.top) * HEIGHT / bounds.height + camera.y
     };
   }
 
   canvas.addEventListener("pointerdown", event => {
     const point = canvasPoint(event);
     destination = {
-      x: Math.max(PLAYER_WIDTH / 2, Math.min(WIDTH - PLAYER_WIDTH / 2, point.x)),
-      y: Math.max(PLAYER_HEIGHT / 2, Math.min(HEIGHT - PLAYER_HEIGHT / 2, point.y))
+      x: Math.max(PLAYER_WIDTH / 2, Math.min(WORLD_WIDTH - PLAYER_WIDTH / 2, point.x)),
+      y: Math.max(PLAYER_HEIGHT / 2, Math.min(WORLD_HEIGHT - PLAYER_HEIGHT / 2, point.y))
     };
   });
 
@@ -289,6 +337,7 @@
     const deltaSeconds = lastFrame ? Math.min((timestamp - lastFrame) / 1000, 0.05) : 0;
     lastFrame = timestamp;
     updatePlayer(deltaSeconds);
+    updateCamera();
     drawScene();
     window.requestAnimationFrame(frame);
   }
