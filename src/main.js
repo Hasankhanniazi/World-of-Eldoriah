@@ -146,7 +146,11 @@
     { x: 755, y: 280, w: 22, h: 20 },
     { x: 875, y: 220, w: 22, h: 20 },
     { x: 850, y: 440, w: 22, h: 20 },
-    { x: 380, y: 450, w: 22, h: 20 }
+    { x: 380, y: 450, w: 22, h: 20 },
+    // Collision areas for the three newest trees added to the larger meadow.
+    { x: 557, y: 494, w: 24, h: 24 },
+    { x: 712, y: 497, w: 22, h: 22 },
+    { x: 917, y: 351, w: 24, h: 23 }
   ];
 
   function playerBox(x = player.x, y = player.y) {
@@ -238,9 +242,10 @@
   }
 
   function updateCamera() {
-    // Keep the player comfortably inside the viewport, then scroll the world.
-    const targetX = player.x + PLAYER_WIDTH - WIDTH * 0.9;
-    const targetY = player.y + PLAYER_HEIGHT - HEIGHT * 0.9;
+    // Keep the player centred whenever the world boundaries allow it.
+    // Near an edge, clamp the camera so it never shows space outside the world.
+    const targetX = player.x + PLAYER_WIDTH / 2 - WIDTH / 2;
+    const targetY = player.y + PLAYER_HEIGHT / 2 - HEIGHT / 2;
     camera.x = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, targetX));
     camera.y = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, targetY));
   }
