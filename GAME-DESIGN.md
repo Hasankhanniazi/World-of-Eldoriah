@@ -5,7 +5,7 @@
 ## 1. Vision and identity
 
 - **Title:** World of Eldoriah. The world is named Eldoriah.
-- **Genre:** Full isekai-style, peaceful open-world fantasy RPG. The player is an **Adventurer** in Eldoriah; the exact other-world arrival premise (transportation, summoning or reincarnation) remains an open story decision.
+- **Genre:** Peaceful open-world fantasy RPG. The player character is an **Adventurer** in Eldoriah. The term “isekai” was used casually to describe the fantasy-adventure atmosphere, not to establish an anime-style reincarnation, summoning or transportation premise.
 - **Visual style:** 16-bit pixel art.
 - **Camera:** Top-down for version 1. A possible future sequel, *Eldoriah 2*, may explore another camera style.
 - **Core feeling:** A welcoming fantasy world of roads, kingdoms, friendships, exploration, caravans and friendly dragons.
@@ -26,7 +26,7 @@
 
 ## 3. World and atmosphere
 
-The world contains villages, roads, forests, meadows, mountains, rivers, bridges, caves, ruins, kingdoms, markets, inns, taverns, farms, fishing spots, gathering locations and hidden discoveries. Inns are welcoming places where the player and travelling adventurers can rent rooms, rest, eat, socialise and hear rumours. Their tavern areas may serve ordinary fictional fantasy drinks, including beer, as part of the setting.
+The world contains villages, roads, forests, meadows, mountains, rivers, bridges, caves, ruins, kingdoms, markets, inns, taverns, farms, fishing spots, gathering locations and hidden discoveries. Inns are welcoming places where the player and travelling adventurers can rent rooms, rest, eat, socialise and hear rumours. Their tavern areas may serve ordinary fictional fantasy drinks, including beer, as part of the setting. All character conversations and stories are presented through written, classic 2D RPG-style dialogue; voice conversations are not part of the game.
 
 Initial region concepts:
 - Greenvale Village
@@ -309,7 +309,7 @@ This is a proposed milestone, not a claim that these features exist yet. Scope c
 ## 17. Open decisions — do not silently invent
 
 Items still requiring design or implementation decisions include:
-- The player's isekai origin story and how they arrive in Eldoriah (transported, summoned, reincarnated or another approved approach).
+- The deeper background and opening story for the player's arrival in Eldoriah, if any; an anime-style reincarnation/summoning premise is not assumed.
 - Exact world map layout, dimensions and region order.
 - Final starting region and first playable quest stories.
 - Character level cap, XP curve and skill formulas.
