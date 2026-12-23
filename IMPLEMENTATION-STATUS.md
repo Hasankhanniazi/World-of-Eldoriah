@@ -107,6 +107,14 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - Keyboard movement is covered by automated browser tests; a separate physical-keyboard user test has not been recorded.
 - No save/load behaviour has been implemented or tested.
 
+### Run #7
+
+- **Result:** Passed. The Playwright browser-check job completed successfully, followed by the GitHub Pages deployment job.
+- **Change under test:** Documentation-only audit update for runs #1–#6; no game code changed in this run.
+- **What it fixed:** No gameplay bug. It verified that the combined test-and-deploy workflow remained healthy after the documentation commit.
+- **Deployment:** Successful. The website was deployed to GitHub Pages.
+- [Run #7 — browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51419682205)
+
 ## 6. Proposed first playable milestone
 
 A small connected starting region with a village and nearby countryside/forest, one player character, approximately 5–10 NPCs, around five side quests, one caravan, one small bandit camp, one friendly dragon appearance and local saving.
@@ -119,7 +127,7 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Add a mobile virtual joystick while preserving tap-to-move.
+1. Add and test a mobile virtual joystick while preserving tap-to-move.
 2. Refine touch controls and layout for landscape and portrait screens.
 3. Turn the test scene into the first small Greenvale map.
 4. Add basic NPCs and written interactions.
