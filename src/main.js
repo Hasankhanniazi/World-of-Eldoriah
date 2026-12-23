@@ -354,6 +354,7 @@
     Object.defineProperty(window, "__ELDORIAH_TEST__", {
       configurable: false,
       value: Object.freeze({
+        canMoveTo: (x, y) => canMoveTo(x, y),
         snapshot: () => ({
           player: { x: player.x, y: player.y },
           camera: { x: camera.x, y: camera.y },

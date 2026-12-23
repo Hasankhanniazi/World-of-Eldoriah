@@ -37,3 +37,19 @@ test("pointer input sets a movement destination without crashing", async ({ page
   await page.waitForTimeout(100);
   expect(pageErrors).toEqual([]);
 });
+
+test("solid tree, house and world boundaries block movement", async ({ page }) => {
+  await page.goto("/?test=1");
+
+  const checks = await page.evaluate(() => ({
+    tree: window.__ELDORIAH_TEST__.canMoveTo(554, 487),
+    house: window.__ELDORIAH_TEST__.canMoveTo(532, 112),
+    outsideWorld: window.__ELDORIAH_TEST__.canMoveTo(-20, -20),
+    openGrass: window.__ELDORIAH_TEST__.canMoveTo(600, 220)
+  }));
+
+  expect(checks.tree).toBe(false);
+  expect(checks.house).toBe(false);
+  expect(checks.outsideWorld).toBe(false);
+  expect(checks.openGrass).toBe(true);
+});
