@@ -140,14 +140,22 @@ Classes provide identity, starting bonuses and special abilities, not hard restr
 - Inns can act as social hubs and practical resting places, with rooms for rent, food and drink, rumours, adventurer encounters and possibly quest notices.
 
 ### Adventurers Guild and player party
-- The Adventurers Guild is the place where the player registers and manages an adventuring party.
-- The player character is the party leader.
-- A party requires at least three members in total, including the player. The player may recruit up to three NPC adventurers, making four members maximum including the leader.
-- The player can create/name a party, recruit available NPC adventurers, remove members, and recruit replacements when slots are available.
+- The Adventurers Guild is one organisation with branches in settlements. Small villages may have modest guild branches, while larger cities may have larger guild halls. Branches are connected to the same wider organisation.
+- The player can register as an Adventurer with a guild receptionist. Registration is free; avoid unnecessary fees.
+- Registration provides a Guild Membership Card and access to guild services such as quest boards, adventurer records and recruitment.
+- The player may register/create a party at any time, including immediately after joining the guild. A party does not need to be full before registration.
+- The player character is always the party leader. The party can consist of the player alone or include up to three recruited NPC adventurers: four members total maximum.
+- The player can name the party, recruit available NPC adventurers, remove members and recruit replacements whenever slots are available.
 - NPC adventurers may request to leave. Former members retain their history and relationship with the player and may be encountered or recruited again later.
 - NPC adventurers continue their independent routines when they are not in the player's party; some may be away on their own quests or travelling with another group.
 - Party members can help with optional light combat, exploration and suitable quests. They can have written conversations with the player and one another.
-- Exact recruitment requirements, party missions, member availability rules and detailed party combat behaviour remain open decisions.
+- The guild's seven proposed/confirmed rank names, in ascending order, are Copper, Iron, Silver, Gold, Platinum, Mithril and Adamantite. Rank advancement is earned through guild quests, helping travellers and settlements, exploration and other positive contributions. Higher ranks can unlock more challenging quests, special requests and recognition without restricting free exploration.
+- Guild quest-board categories include Exploration, Delivery, Escort, Gathering, Rescue, Combat and Special. The board can contain both handcrafted and dynamic quests, accepted solo or with a party.
+- A recruitment area lets the player browse named NPC adventurers, learn about their class, personality and background, and speak with them before inviting them. Adventurers may be unavailable while travelling, resting or working with another group.
+- Other guild services may include a quest desk, recruitment desk, rank records, adventurer registry and rumour board.
+- Guild rewards may include Gold, equipment, materials, consumables, maps, clues, outfits, guild badges, unique quests and recognition.
+- The guild is an optional opportunity, not a compulsory career path. The player remains free to explore without pursuing guild ranks.
+- Exact rank thresholds, recruitment requirements, party missions, member availability rules and detailed party combat behaviour remain open decisions.
 
 ### Written dialogue and conversations
 - All conversations are text-based in a classic 2D RPG dialogue-box style; no voice conversations or voice-acting system is required.
