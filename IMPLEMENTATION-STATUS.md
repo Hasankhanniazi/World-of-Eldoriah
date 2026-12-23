@@ -1,0 +1,89 @@
+# World of Eldoriah — Implementation Status
+
+> Last updated: 2026-12-23  
+> This file records repository and implementation facts. Design agreement does not mean a feature has been coded.
+
+## 1. Repository baseline
+
+- Repository: `Hasankhanniazi/World-of-Eldoriah`
+- Default branch: `main`
+- Initial hosting plan: GitHub Pages.
+- At the start of this documentation update, the repository contained only `README.md`.
+- No playable game code was present in the inspected baseline.
+
+## 2. Documentation status
+
+| Document | Status |
+|---|---|
+| `README.md` | Existing; being updated with project/document links |
+| `GAME-DESIGN.md` | Created in this documentation update; records agreed design and open decisions |
+| `MASTER-PROMPT.md` | Created in this documentation update; records development instructions |
+| `IMPLEMENTATION-STATUS.md` | Created in this documentation update; tracks actual progress |
+
+## 3. Confirmed design areas
+
+The following areas have design decisions recorded in `GAME-DESIGN.md`:
+- Game identity, genre, art style and top-down camera.
+- Browser-first, GitHub Pages, free-first technology direction.
+- Connected regions, walking-only travel, fog of war and gradual expansion.
+- Desktop controls and mobile landscape-first design with portrait support.
+- Character customisation, five initial classes and skill progression direction.
+- Balanced magic.
+- Living NPC routines, simple relationships and dynamic world events.
+- Optional combat, non-lethal approaches and no permanent death.
+- Open-ended main storyline, handcrafted and dynamic quests, meaningful choices.
+- Gold economy, caravans, gathering, crafting, optional houses and limited small shops.
+- Optional food benefits with no compulsory hunger/thirst.
+- Hybrid inventory, stackable resources, house storage and protected quest items.
+- Five item quality levels and proposed equipment slots.
+- No equipment durability or breakage.
+- IndexedDB local saves, automatic and manual saving, three character slots, no accounts initially and future optional cloud sync.
+
+## 4. Implementation status
+
+| Feature | Current status |
+|---|---|
+| Playable game | Not started |
+| Canvas rendering / game loop | Not started |
+| Player movement | Not started |
+| World map / regions | Not started |
+| NPCs / world simulation | Not started |
+| Quests | Not started |
+| Combat / magic | Not started |
+| Inventory / equipment | Not started |
+| Economy / crafting / property | Not started |
+| Mobile controls / responsive layout | Not started |
+| IndexedDB save system | Not started |
+| Save export/import | Not started |
+| GitHub Pages deployment | Not verified / not yet implemented |
+
+## 5. Testing
+
+- No gameplay tests have been run because the game implementation has not started.
+- No desktop or mobile gameplay compatibility has been verified.
+- No save/load behavior has been tested.
+- The documentation update itself must not be described as a playable-game milestone.
+
+## 6. Proposed first playable milestone
+
+A small connected starting region with a village and nearby countryside/forest, one player character, approximately 5–10 NPCs, around five side quests, one caravan, one small bandit camp, one friendly dragon appearance and local saving.
+
+This is a target proposal, not completed work.
+
+## 7. Open design decisions
+
+See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat unapproved suggestions as final decisions.
+
+## 8. Next development sequence (proposed)
+
+1. Confirm the documentation baseline and agree any remaining foundational design decisions.
+2. Establish a minimal responsive HTML/CSS/JavaScript Canvas application.
+3. Implement rendering, camera and basic player movement.
+4. Build a small test map and collision boundaries.
+5. Add mobile joystick and tap-to-move controls.
+6. Add the first village and basic NPC interactions.
+7. Add inventory foundations and item data structures.
+8. Add local save/load with three character slots, then export/import.
+9. Expand carefully with quests, caravans, crafting and other systems.
+
+The order may change when dependencies or testing show a better approach. Each stage must be tested and recorded before moving on.
