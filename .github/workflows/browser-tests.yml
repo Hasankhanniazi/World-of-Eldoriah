@@ -3,6 +3,12 @@ name: Browser Tests and Deploy
 on:
   push:
     branches: [main]
+    # Documentation-only commits do not change the deployed site.
+    paths-ignore:
+      - "README.md"
+      - "IMPLEMENTATION-STATUS.md"
+      - "GAME-DESIGN.md"
+      - "MASTER-PROMPT.md"
   workflow_dispatch:
 
 permissions:

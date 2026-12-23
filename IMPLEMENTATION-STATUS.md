@@ -64,10 +64,10 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Combat / magic | Not started |
 | Inventory / equipment | Not started |
 | Economy / crafting / property | Not started |
-| Mobile controls | Tap-to-move works; virtual joystick and gameplay control layout are still pending |
+| Mobile controls | Tap-to-move works; virtual joystick implemented and covered by an automated movement/release test; real-device Android testing is pending |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| Automated browser tests | Four Playwright checks currently pass: page/canvas load without page errors; keyboard movement and camera following; pointer input; collision checks for trees, houses and world boundaries |
+| Automated browser tests | Five Playwright checks pass: page/canvas load without page errors; keyboard movement and camera following; pointer input; collision checks for trees, houses and world boundaries; virtual joystick movement and release |
 | GitHub Pages deployment | Live deployment is enabled and the combined workflow has successfully deployed after passing browser tests |
 
 ## 5. Browser test and deployment audit
@@ -114,6 +114,32 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - **What it fixed:** No gameplay bug. It verified that the combined test-and-deploy workflow remained healthy after the documentation commit.
 - **Deployment:** Successful. The website was deployed to GitHub Pages.
 - [Run #7 — browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51419682205)
+
+### Runs #8–#12 — Virtual joystick implementation
+
+| Run | Commit change | Browser tests | Deployment | What it accomplished |
+|---|---|---|---|---|
+| #8 | Added joystick movement logic in `src/main.js`: directional input, diagonal support, dead zone, pointer tracking/capture, and automatic release. | Passed | Passed | Added the joystick movement engine. |
+| #9 | Added the joystick control markup to `index.html`, wrapped the canvas so the control can sit over it, updated the controls hint and labelled the build Prototype 0.4. | Passed | Passed | Added the visible control to the game screen. |
+| #10 | Added responsive joystick styling in `styles.css`, including its base, ring, knob and touch-device visibility. | Passed | **Failed** | The game tests passed. Deployment failed because GitHub's Pages deploy action reported that it could not find the `github-pages` artifact, even though the upload step had successfully created and uploaded it. This was an artifact-availability/API issue at deployment time, not a joystick code or Playwright test failure. |
+| #11 | Added a fifth Playwright test for joystick visibility, movement while held, and returning to inactive after release. | Passed | Passed | Automated joystick movement and release checks were added and passed. |
+| #12 | Updated this implementation audit to record Run #7 and the joystick work. No gameplay code changed in this commit. | Passed | Passed | Verified the full workflow after the audit update. |
+
+- [Run #8 — joystick movement logic](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51420561008)
+- [Run #9 — joystick markup and Prototype 0.4 label](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51420573372)
+- [Run #10 — joystick styling; deployment artifact lookup failed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51420580827)
+- [Run #11 — joystick automated test added](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51420588338)
+- [Run #12 — implementation audit update](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51420597448)
+
+**Run #10 investigation:** The browser-test job passed. The Pages package upload step also passed and reported artifact ID `17700700750`; the subsequent deploy step reported “Found 0 artifact(s)” and stopped. Runs #11 and #12 subsequently completed deployment successfully. This indicates a transient GitHub artifact lookup/availability failure. The later successful deployment superseded the failed deployment attempt, but it did not change or repair joystick code.
+
+### Virtual joystick test coverage and manual verification
+
+- The automated joystick test uses a mobile-sized browser viewport, confirms the control is visible, holds it toward the right, checks that the player moves, then releases it and checks that the joystick becomes inactive.
+- This is an automated pointer simulation in Chromium, not yet a physical Android touch test.
+- The user has not yet reported a manual test of the newly deployed joystick on their phone.
+- Tap-to-move and the existing keyboard/collision/camera tests remain in place.
+- No save/load behaviour has been implemented or tested.
 
 ## 6. Proposed first playable milestone
 
