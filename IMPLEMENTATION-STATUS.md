@@ -44,19 +44,24 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 
 | Feature | Current status |
 |---|---|
-| Playable game | Not started |
-| Canvas rendering / game loop | Not started |
+| Playable game | Not yet playable; initial visual foundation only |
+| HTML game page | Implemented; browser verification pending |
+| Responsive page styling | Implemented; desktop/mobile verification pending |
+| Canvas rendering / game loop | Initial implementation added; browser verification pending |
+| Pixel-art test scene | Initial placeholder scene added; not final game art |
 | Player movement | Not started |
 | World map / regions | Not started |
-| NPCs / world simulation | Not started |\n| Adventurers Guild / party system | Not started |\n| Written dialogue / conversation system | Not started |
+| NPCs / world simulation | Not started |
+| Adventurers Guild / party system | Not started |
+| Written dialogue / conversation system | Not started |
 | Quests | Not started |
 | Combat / magic | Not started |
 | Inventory / equipment | Not started |
 | Economy / crafting / property | Not started |
-| Mobile controls / responsive layout | Not started |
+| Mobile controls / responsive gameplay | Not started |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| GitHub Pages deployment | Not verified / not yet implemented |
+| GitHub Pages deployment | Not verified / not yet configured |
 
 ## 5. Testing
 
