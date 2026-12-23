@@ -38,7 +38,7 @@ Follow the complete agreed requirements in `GAME-DESIGN.md`, including:
 - Safe villages; peaceful countryside with optional combat.
 - Friendly dragons, never compulsory dragon bosses.
 - Living NPC routines, simple friendship/reputation and dynamic world events, including named independent NPC adventurers, the Adventurers Guild party system, inns as social/resting hubs, and written-only classic 2D RPG dialogue (no voice conversations).
-- Adventurers Guild parties: the player is leader; minimum three members total including the player; maximum four total (player plus up to three NPC adventurers). The player can recruit, remove and replace members. NPC adventurers continue their own independent lives when not in the player's party.
+- Adventurers Guild: one organisation with branches in settlements; free Adventurer registration; seven ranks in ascending order (Copper, Iron, Silver, Gold, Platinum, Mithril, Adamantite); quest boards, recruitment area and guild services. The player may register a party at any time, even with only themselves, and recruit up to three NPC adventurers (four members total maximum). The player is always leader and can remove/replace members. NPC adventurers continue their own independent lives when not in the player's party.
 - Handcrafted and dynamic quests with meaningful but forgiving consequences.
 - Open-ended main storyline without forced urgency.
 - Five initial classes: Warrior, Archer, Mage, Ranger and Merchant; classes are not hard restrictions.
