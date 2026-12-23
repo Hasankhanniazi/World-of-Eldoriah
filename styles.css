@@ -107,7 +107,7 @@ h1 span { color: #d8e79d; }
   background: #78a85a;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  touch-action: pan-y;
+  touch-action: none;
 }
 .scene-heading {
   position: absolute;
@@ -133,7 +133,10 @@ h2 {
   padding: 12px 3px 2px;
   color: #c4cfbd;
   font-size: 11px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
 }
+.controls-hint { color: #a9bd9e; }
 .tiny-sun { margin-right: 5px; color: #e6d68a; }
 .version { color: #849789; font-variant-numeric: tabular-nums; }
 .game-footer {
@@ -151,6 +154,7 @@ h2 {
   .scene-heading { top: 15px; left: 15px; padding: 6px 9px 6px 7px; }
   .scene-heading h2 { font-size: 12px; }
   .scene-footer { padding: 9px 2px 1px; font-size: 10px; }
+  .controls-hint { flex-basis: 100%; order: 3; }
   .game-footer { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10px; }
 }
 
