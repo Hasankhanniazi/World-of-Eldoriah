@@ -135,8 +135,27 @@ Classes provide identity, starting bonuses and special abilities, not hard restr
 - **World events:** Dynamic. Caravans, travelling merchants, rescues, discoveries and occasional bandit incidents can occur.
 - Example daily routines: morning work/shops/farming; afternoon market and socialising; evening home/tavern; night sleep or guard patrols.
 - NPC types may include farmers, merchants, blacksmiths, fishermen, guards, travellers, caravan drivers, children, adventurers, storytellers, animals and dragons.
-- NPC adventurers are a meaningful part of the living world. They may travel between settlements, gather at inns, explore, trade, share rumours, offer or request quests, and form parties. Some may become recurring friends or companions. Their routines should make them feel like independent people rather than static quest dispensers.
+- NPC adventurers are named, recurring characters whose profession is adventuring. They live independent lives like other NPCs: travelling, exploring, accepting quests, gathering resources, trading, resting at inns and sometimes adventuring with other groups. They are not static followers waiting for the player.
+- Important NPCs, including adventurers, should have individual names, appearances, classes, personalities, backgrounds and written dialogue. Background characters may also be named where practical.
 - Inns can act as social hubs and practical resting places, with rooms for rent, food and drink, rumours, adventurer encounters and possibly quest notices.
+
+### Adventurers Guild and player party
+- The Adventurers Guild is the place where the player registers and manages an adventuring party.
+- The player character is the party leader.
+- A party requires at least three members in total, including the player. The player may recruit up to three NPC adventurers, making four members maximum including the leader.
+- The player can create/name a party, recruit available NPC adventurers, remove members, and recruit replacements when slots are available.
+- NPC adventurers may request to leave. Former members retain their history and relationship with the player and may be encountered or recruited again later.
+- NPC adventurers continue their independent routines when they are not in the player's party; some may be away on their own quests or travelling with another group.
+- Party members can help with optional light combat, exploration and suitable quests. They can have written conversations with the player and one another.
+- Exact recruitment requirements, party missions, member availability rules and detailed party combat behaviour remain open decisions.
+
+### Written dialogue and conversations
+- All conversations are text-based in a classic 2D RPG dialogue-box style; no voice conversations or voice-acting system is required.
+- The player initiates interaction by approaching/tapping or clicking an NPC and using the interaction control.
+- Dialogue appears in a readable dialogue box. Text may reveal gradually, with an option to reveal the full line immediately and advance.
+- Important conversations can offer selectable written response options. NPC replies and choices can reflect quests, location, time, events, friendship and reputation.
+- A journal should preserve important stories, clues and quest information so players can review them later.
+- NPC dialogue should vary with context and important past interactions rather than repeating the same line every time.
 - NPCs can remember important interactions. Helping can build friendship and trust; trust may unlock conversations, quests or better merchant deals.
 - Settlements may track separate reputation.
 - Recurring NPCs may appear in multiple settlements.
