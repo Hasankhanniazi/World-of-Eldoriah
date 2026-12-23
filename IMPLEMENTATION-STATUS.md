@@ -63,7 +63,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Mobile controls / responsive gameplay | Responsive page verified; tap-to-move implemented; virtual joystick and gameplay layout still pending |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| Automated browser tests | Playwright smoke, keyboard movement, camera-follow and pointer-input checks added; GitHub Actions run pending |\n| GitHub Pages deployment | Enabled and live page confirmed by user on Android |
+| Automated browser tests | Four Playwright checks passed in GitHub Actions: page/canvas loading and page errors, keyboard movement and camera following, pointer input, and tree/house/world-boundary collision checks |\n| GitHub Pages deployment | Enabled and live page confirmed by user on Android |
 
 ## 5. Testing
 
