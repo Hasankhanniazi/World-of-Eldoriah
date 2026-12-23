@@ -177,9 +177,12 @@
         return;
       }
       const step = Math.min(PLAYER_SPEED * deltaSeconds, distance);
+      const oldX = player.x;
+      const oldY = player.y;
       movePlayer(differenceX / distance * step, differenceY / distance * step);
-      // Stop if a solid object blocks the direct tap-to-move route.
-      if (Math.abs(player.x - targetX) < 2 && Math.abs(player.y - targetY) < 2) {
+      // Stop if the destination is reached or a solid object blocks the route.
+      if ((Math.abs(player.x - targetX) < 2 && Math.abs(player.y - targetY) < 2) ||
+          (player.x === oldX && player.y === oldY)) {
         destination = null;
       }
     }
