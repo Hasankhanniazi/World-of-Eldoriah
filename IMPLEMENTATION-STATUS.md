@@ -24,7 +24,7 @@
 
 The following areas have design decisions recorded in `GAME-DESIGN.md`:
 - Game identity as a peaceful open-world fantasy RPG (the word “isekai” was casual genre shorthand, not a confirmed reincarnation/summoning premise), art style and top-down camera.
-- Inns/taverns as resting and social hubs; named NPC adventurers with independent lives; Adventurers Guild party system (3–4 members total including the player); written-only classic 2D RPG dialogue with no voice conversations.
+- Inns/taverns as resting and social hubs; named NPC adventurers with independent lives; Adventurers Guild branches, free registration, seven ranks (Copper, Iron, Silver, Gold, Platinum, Mithril, Adamantite), and parties registerable at any time with up to three NPC recruits (four total including the player); written-only classic 2D RPG dialogue with no voice conversations.
 - Fixed item stack limits; backpack upgrades add inventory slots rather than increasing stack sizes.
 - Browser-first, GitHub Pages, free-first technology direction.
 - Connected regions, walking-only travel, fog of war and gradual expansion.
