@@ -332,7 +332,9 @@
   // Pointer capture keeps movement stable even when a finger leaves the base.
   function updateJoystick(event) {
     const bounds = joystickBase.getBoundingClientRect();
-    const radius = Math.min(bounds.width, bounds.height) * 0.34;
+    const knobSize = joystickKnob.getBoundingClientRect().width;
+    const travel = Math.max(1, Math.min(bounds.width, bounds.height) / 2 - knobSize / 2 - 2);
+    const radius = travel;
     const centerX = bounds.left + bounds.width / 2;
     const centerY = bounds.top + bounds.height / 2;
     let x = (event.clientX - centerX) / radius;
@@ -349,8 +351,7 @@
     }
     joystick.x = x;
     joystick.y = y;
-    const knobLimit = bounds.width * 0.29;
-    joystickKnob.style.transform = `translate(${x * knobLimit}px, ${y * knobLimit}px)`;
+    joystickKnob.style.transform = `translate(calc(-50% + ${x * travel}px), calc(-50% + ${y * travel}px))`;
   }
 
   function releaseJoystick(event) {
@@ -359,7 +360,7 @@
     joystick.pointerId = null;
     joystick.x = 0;
     joystick.y = 0;
-    joystickKnob.style.transform = "translate(0, 0)";
+    joystickKnob.style.transform = "translate(-50%, -50%)";
   }
 
   if (joystickBase && joystickKnob) {
@@ -410,6 +411,36 @@
     drawScene();
   
   window.requestAnimationFrame(frame);
+  }
+
+
+  // Fullscreen is optional and only starts after the player taps the control.
+  const fullscreenToggle = document.getElementById("fullscreen-toggle");
+  const gameShell = document.querySelector(".game-shell");
+
+  function updateFullscreenButton() {
+    if (!fullscreenToggle) return;
+    const isFullscreen = document.fullscreenElement === gameShell;
+    fullscreenToggle.textContent = isFullscreen ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
+    fullscreenToggle.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+    fullscreenToggle.title = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+  }
+
+  if (fullscreenToggle && gameShell) {
+    fullscreenToggle.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === gameShell) {
+          await document.exitFullscreen();
+        } else if (!document.fullscreenElement && gameShell.requestFullscreen) {
+          await gameShell.requestFullscreen();
+        }
+      } catch (error) {
+        // Some mobile browsers restrict fullscreen; the game remains playable.
+        fullscreenToggle.title = "Fullscreen is not available in this browser";
+      }
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    updateFullscreenButton();
   }
 
   // A read-only test snapshot is available only when the explicit test query is used.
