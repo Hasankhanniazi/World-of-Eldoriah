@@ -49,10 +49,10 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Responsive page styling | Implemented and visually verified on Android |
 | Canvas rendering / game loop | Implemented and verified rendering in Android browser |
 | Pixel-art test scene | Initial placeholder scene added; not final game art |
-| Player movement | Keyboard movement and collision checks implemented; browser testing pending |
-| Tap-to-move | Basic pointer/touch destination movement implemented; browser testing pending |
-| Camera tracking | Not started |
-| World map / regions | Not started |
+| Player movement | Keyboard and tap-to-move confirmed working by user on Android |
+| Tap-to-move | Confirmed working by user on Android; destination changes when tapping grass |
+| Camera tracking | Basic follow camera implemented for a 960 × 540 scrolling test world; browser testing pending |
+| World map / regions | Larger scrolling test meadow added; designed regions and map progression not started |
 | NPCs / world simulation | Not started |
 | Adventurers Guild / party system | Not started |
 | Written dialogue / conversation system | Not started |
@@ -69,9 +69,11 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 
 - User confirmed the live GitHub Pages page loads successfully in an Android browser and supplied a screenshot of the rendered prototype.
 - The responsive page and Canvas scene are visually verified on Android; desktop browser verification remains pending.
-- Keyboard movement, tap-to-move and basic collision logic have now been added, but movement has not yet been browser-tested by the user.
+- User tested keyboard-independent touch movement on Android: tapping grass moves the character and selecting another patch changes direction; the character stops at trees and houses. Keyboard movement is implemented but has not yet been separately tested.
 - No save/load behavior has been tested.
 - GitHub Pages is enabled, and the user confirmed the published page is live.
+- The user confirmed tap-to-move and collisions against the visible trees and houses work on Android.
+- A larger scrolling test world and basic camera tracking were added in Prototype 0.3; camera behaviour still needs user testing.
 
 ## 6. Proposed first playable milestone
 
@@ -85,13 +87,12 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Test keyboard movement, tap-to-move and obstacle collisions in the live browser.
-2. Add camera tracking and a larger scrolling world area.
-3. Add a mobile virtual joystick and refine touch controls.
-4. Turn the test scene into the first small Greenvale map.
-5. Add basic NPCs and written interactions.
-6. Add inventory foundations and item data structures.
-7. Add local save/load with three character slots, then export/import.
-8. Expand carefully with quests, caravans, crafting and other systems.
+1. Test the new scrolling camera and expanded test meadow in the live browser.
+2. Add a mobile virtual joystick and refine touch controls.
+3. Turn the test scene into the first small Greenvale map.
+4. Add basic NPCs and written interactions.
+5. Add inventory foundations and item data structures.
+6. Add local save/load with three character slots, then export/import.
+7. Expand carefully with quests, caravans, crafting and other systems.
 
 The order may change when dependencies or testing show a better approach. Each stage must be tested and recorded before moving on.
