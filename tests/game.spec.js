@@ -95,3 +95,46 @@ test("portrait suggests landscape while keeping the game responsive", async ({ p
   });
   expect(dimensions.ratio).toBeCloseTo(16 / 9, 1);
 });
+
+
+test("joystick knob is centred at rest and can travel to its full safe boundary", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?test=1");
+  const base = page.locator("#virtual-joystick");
+  const knob = page.locator("#joystick-knob");
+  await expect(base).toBeVisible();
+  const initial = await knob.evaluate(element => {
+    const knobRect = element.getBoundingClientRect();
+    const baseRect = element.parentElement.getBoundingClientRect();
+    return {
+      knobCenterX: knobRect.left + knobRect.width / 2,
+      knobCenterY: knobRect.top + knobRect.height / 2,
+      baseCenterX: baseRect.left + baseRect.width / 2,
+      baseCenterY: baseRect.top + baseRect.height / 2
+    };
+  });
+  expect(Math.abs(initial.knobCenterX - initial.baseCenterX)).toBeLessThan(1);
+  expect(Math.abs(initial.knobCenterY - initial.baseCenterY)).toBeLessThan(1);
+
+  const bounds = await base.boundingBox();
+  const centerX = bounds.x + bounds.width / 2;
+  const centerY = bounds.y + bounds.height / 2;
+  await page.mouse.move(centerX, centerY);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 1, centerY);
+  const left = await knob.boundingBox();
+  expect(left.x).toBeGreaterThanOrEqual(bounds.x - 1);
+  expect(left.x + left.width).toBeLessThan(bounds.x + bounds.width + 1);
+  await page.mouse.up();
+  const reset = await knob.boundingBox();
+  expect(Math.abs((reset.x + reset.width / 2) - centerX)).toBeLessThan(1);
+  expect(Math.abs((reset.y + reset.height / 2) - centerY)).toBeLessThan(1);
+});
+
+test("fullscreen control is available and does not force fullscreen on page load", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.locator("#fullscreen-toggle");
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveText(/Fullscreen/);
+  expect(await page.evaluate(() => document.fullscreenElement === null)).toBe(true);
+});
