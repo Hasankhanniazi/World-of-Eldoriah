@@ -23,8 +23,8 @@
 ## 3. Confirmed design areas
 
 The following areas have design decisions recorded in `GAME-DESIGN.md`:
-- Game identity, isekai genre direction, art style and top-down camera.
-- Inns/taverns as resting and social hubs, plus independent NPC adventurers.
+- Game identity as a peaceful open-world fantasy RPG (the word “isekai” was casual genre shorthand, not a confirmed reincarnation/summoning premise), art style and top-down camera.
+- Inns/taverns as resting and social hubs; named NPC adventurers with independent lives; Adventurers Guild party system (3–4 members total including the player); written-only classic 2D RPG dialogue with no voice conversations.
 - Fixed item stack limits; backpack upgrades add inventory slots rather than increasing stack sizes.
 - Browser-first, GitHub Pages, free-first technology direction.
 - Connected regions, walking-only travel, fog of war and gradual expansion.
@@ -49,7 +49,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Canvas rendering / game loop | Not started |
 | Player movement | Not started |
 | World map / regions | Not started |
-| NPCs / world simulation | Not started |
+| NPCs / world simulation | Not started |\n| Adventurers Guild / party system | Not started |\n| Written dialogue / conversation system | Not started |
 | Quests | Not started |
 | Combat / magic | Not started |
 | Inventory / equipment | Not started |
