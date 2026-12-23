@@ -13,6 +13,9 @@
   const WIDTH = 480;
   const HEIGHT = 270;
   const TILE = 16;
+  const PLAYER_WIDTH = 20;
+  const PLAYER_HEIGHT = 21;
+  const PLAYER_SPEED = 105;
 
   const palette = {
     grass: "#78a85a",
@@ -49,7 +52,6 @@
   }
 
   function drawPath() {
-    // A simple winding village path, built from chunky pixel-art blocks.
     const sections = [
       [184, 270, 112, 0],
       [176, 226, 122, 28],
@@ -80,15 +82,12 @@
 
   function drawHouse(x, y, scale = 1) {
     const s = scale;
-    // Shadow and walls.
     rect(x + 3 * s, y + 27 * s, 57 * s, 7 * s, "rgba(42, 65, 39, 0.22)");
     rect(x + 8 * s, y + 12 * s, 48 * s, 24 * s, palette.wallDark);
     rect(x + 11 * s, y + 14 * s, 42 * s, 20 * s, palette.wall);
-    // Roof.
     rect(x + 3 * s, y + 9 * s, 58 * s, 7 * s, palette.roof);
     rect(x + 9 * s, y + 3 * s, 46 * s, 8 * s, palette.roofLight);
     rect(x + 16 * s, y, 31 * s, 5 * s, palette.roof);
-    // Door and windows.
     rect(x + 29 * s, y + 22 * s, 10 * s, 12 * s, "#684936");
     rect(x + 14 * s, y + 19 * s, 8 * s, 7 * s, "#7ca6a0");
     rect(x + 45 * s, y + 19 * s, 6 * s, 7 * s, "#7ca6a0");
@@ -104,25 +103,113 @@
     rect(x + 5, y + 9, 8, 1, "#6b6541");
   }
 
+  const player = { x: 232, y: 207 };
+  const keys = Object.create(null);
+  let destination = null;
+  let lastFrame = 0;
+
+  // These simple rectangles are the solid parts of houses, trees and the sign.
+  // They will be replaced by map-based collision data as the world grows.
+  const obstacles = [
+    { x: 325, y: 43, w: 58, h: 36 },
+    { x: 395, y: 105, w: 46, h: 28 },
+    { x: 76, y: 119, w: 52, h: 31 },
+    { x: 20, y: 45, w: 21, h: 20 },
+    { x: 56, y: 38, w: 19, h: 18 },
+    { x: 117, y: 46, w: 22, h: 20 },
+    { x: 427, y: 48, w: 23, h: 22 },
+    { x: 455, y: 96, w: 18, h: 17 },
+    { x: 30, y: 198, w: 22, h: 20 },
+    { x: 90, y: 238, w: 17, h: 15 },
+    { x: 422, y: 233, w: 22, h: 20 },
+    { x: 459, y: 197, w: 18, h: 17 },
+    { x: 344, y: 238, w: 17, h: 15 },
+    { x: 293, y: 190, w: 22, h: 18 }
+  ];
+
+  function playerBox(x = player.x, y = player.y) {
+    return { x: x + 3, y: y + 7, w: 14, h: 12 };
+  }
+
+  function overlaps(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x &&
+      a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function canMoveTo(x, y) {
+    const box = playerBox(x, y);
+    if (box.x < 0 || box.y < 0 || box.x + box.w > WIDTH || box.y + box.h > HEIGHT) {
+      return false;
+    }
+    return !obstacles.some(obstacle => overlaps(box, obstacle));
+  }
+
+  function movePlayer(dx, dy) {
+    // Resolve each axis separately so the player can slide along obstacles.
+    if (dx && canMoveTo(player.x + dx, player.y)) player.x += dx;
+    if (dy && canMoveTo(player.x, player.y + dy)) player.y += dy;
+  }
+
+  function updatePlayer(deltaSeconds) {
+    let dx = 0;
+    let dy = 0;
+    if (keys.ArrowLeft || keys.a) dx -= 1;
+    if (keys.ArrowRight || keys.d) dx += 1;
+    if (keys.ArrowUp || keys.w) dy -= 1;
+    if (keys.ArrowDown || keys.s) dy += 1;
+
+    if (dx || dy) {
+      destination = null;
+      const length = Math.hypot(dx, dy);
+      const distance = PLAYER_SPEED * deltaSeconds / length;
+      movePlayer(dx * distance, dy * distance);
+      return;
+    }
+
+    if (destination) {
+      const targetX = destination.x - PLAYER_WIDTH / 2;
+      const targetY = destination.y - PLAYER_HEIGHT / 2;
+      const differenceX = targetX - player.x;
+      const differenceY = targetY - player.y;
+      const distance = Math.hypot(differenceX, differenceY);
+      if (distance < 2) {
+        destination = null;
+        return;
+      }
+      const step = Math.min(PLAYER_SPEED * deltaSeconds, distance);
+      movePlayer(differenceX / distance * step, differenceY / distance * step);
+      // Stop if a solid object blocks the direct tap-to-move route.
+      if (Math.abs(player.x - targetX) < 2 && Math.abs(player.y - targetY) < 2) {
+        destination = null;
+      }
+    }
+  }
+
   function drawPlayer() {
-    // Temporary adventurer marker. A real customisable sprite comes later.
-    const x = 232;
-    const y = 207;
-    rect(x - 3, y + 17, 22, 4, "rgba(35, 55, 36, 0.25)");
-    // Boots.
+    const x = player.x;
+    const y = player.y;
+    rect(x - 1, y + 17, 22, 4, "rgba(35, 55, 36, 0.25)");
     rect(x + 2, y + 13, 5, 5, "#574334");
     rect(x + 12, y + 13, 5, 5, "#574334");
-    // Body and cloak.
     rect(x + 1, y + 5, 16, 10, "#315b73");
     rect(x + 3, y + 7, 12, 7, "#477f91");
     rect(x - 1, y + 7, 4, 8, "#315b73");
-    // Head and hair.
     rect(x + 4, y, 10, 8, "#e5b887");
     rect(x + 3, y - 1, 12, 4, "#674633");
     rect(x + 5, y + 3, 2, 2, "#463d32");
-    // Small adventurer satchel.
     rect(x + 15, y + 8, 5, 6, "#a87943");
     rect(x + 16, y + 9, 3, 3, "#d2ad68");
+  }
+
+  function drawDestination() {
+    if (!destination) return;
+    context.strokeStyle = "#f5edb5";
+    context.lineWidth = 2;
+    context.beginPath();
+    context.arc(destination.x, destination.y, 6, 0, Math.PI * 2);
+    context.stroke();
+    context.fillStyle = "#f5edb5";
+    context.fillRect(destination.x - 1, destination.y - 1, 2, 2);
   }
 
   function drawScene() {
@@ -130,7 +217,6 @@
     drawGround();
     drawPath();
 
-    // A few flowers and tufts make the meadow feel less repetitive.
     const flowers = [
       [42, 58, "#f2e4b4"], [88, 198, "#e8c6d2"], [135, 90, "#f2e4b4"],
       [385, 190, "#e8c6d2"], [427, 65, "#f2e4b4"], [365, 235, "#e8c6d2"],
@@ -141,12 +227,10 @@
       rect(x + 1, y + 3, 1, 3, "#477b49");
     }
 
-    // Village buildings in the upper part of the meadow.
     drawHouse(322, 43, 1);
     drawHouse(393, 105, 0.78);
     drawHouse(73, 119, 0.9);
 
-    // Trees frame the clearing and the village.
     drawTree(18, 24, 1.15);
     drawTree(55, 20, 0.9);
     drawTree(115, 28, 1.1);
@@ -159,13 +243,52 @@
     drawTree(342, 220, 0.8);
 
     drawSign(293, 177);
+    drawDestination();
     drawPlayer();
   }
 
-  function frame() {
+  function canvasPoint(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - bounds.left) * WIDTH / bounds.width,
+      y: (event.clientY - bounds.top) * HEIGHT / bounds.height
+    };
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    const point = canvasPoint(event);
+    destination = {
+      x: Math.max(PLAYER_WIDTH / 2, Math.min(WIDTH - PLAYER_WIDTH / 2, point.x)),
+      y: Math.max(PLAYER_HEIGHT / 2, Math.min(HEIGHT - PLAYER_HEIGHT / 2, point.y))
+    };
+  });
+
+  window.addEventListener("keydown", event => {
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) {
+      event.preventDefault();
+    }
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"].includes(key)) {
+      keys[key] = true;
+    }
+  });
+
+  window.addEventListener("keyup", event => {
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    keys[key] = false;
+  });
+
+  window.addEventListener("blur", () => {
+    for (const key of Object.keys(keys)) keys[key] = false;
+  });
+
+  function frame(timestamp) {
+    const deltaSeconds = lastFrame ? Math.min((timestamp - lastFrame) / 1000, 0.05) : 0;
+    lastFrame = timestamp;
+    updatePlayer(deltaSeconds);
     drawScene();
     window.requestAnimationFrame(frame);
   }
 
-  frame();
+  window.requestAnimationFrame(frame);
 })();
