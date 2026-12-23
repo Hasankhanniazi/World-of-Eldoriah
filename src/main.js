@@ -345,6 +345,9 @@
     updateCamera();
     drawScene();
   
+  window.requestAnimationFrame(frame);
+  }
+
   // A read-only test snapshot is available only when the explicit test query is used.
   // Normal game visitors do not receive this testing interface.
   if (new URLSearchParams(window.location.search).has("test")) {
@@ -359,9 +362,6 @@
         })
       })
     });
-  }
-
-  window.requestAnimationFrame(frame);
   }
 
   window.requestAnimationFrame(frame);
