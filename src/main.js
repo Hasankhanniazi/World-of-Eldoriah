@@ -119,6 +119,10 @@
   const keys = Object.create(null);
   let destination = null;
   let lastFrame = 0;
+  const joystick = { active: false, pointerId: null, x: 0, y: 0 };
+  const joystickBase = document.getElementById("virtual-joystick");
+  const joystickKnob = document.getElementById("joystick-knob");
+  const JOYSTICK_DEAD_ZONE = 0.14;
 
   // These simple rectangles are the solid parts of houses, trees and the sign.
   // They will be replaced by map-based collision data as the world grows.
@@ -183,6 +187,10 @@
     if (keys.ArrowRight || keys.d) dx += 1;
     if (keys.ArrowUp || keys.w) dy -= 1;
     if (keys.ArrowDown || keys.s) dy += 1;
+    if (joystick.active) {
+      dx = joystick.x;
+      dy = joystick.y;
+    }
 
     if (dx || dy) {
       destination = null;
@@ -319,6 +327,62 @@
     };
   });
 
+
+  // The on-screen joystick is only rendered on touch-sized layouts.
+  // Pointer capture keeps movement stable even when a finger leaves the base.
+  function updateJoystick(event) {
+    const bounds = joystickBase.getBoundingClientRect();
+    const radius = Math.min(bounds.width, bounds.height) * 0.34;
+    const centerX = bounds.left + bounds.width / 2;
+    const centerY = bounds.top + bounds.height / 2;
+    let x = (event.clientX - centerX) / radius;
+    let y = (event.clientY - centerY) / radius;
+    const length = Math.hypot(x, y);
+    if (length > 1) {
+      x /= length;
+      y /= length;
+    }
+    const strength = Math.hypot(x, y);
+    if (strength < JOYSTICK_DEAD_ZONE) {
+      x = 0;
+      y = 0;
+    }
+    joystick.x = x;
+    joystick.y = y;
+    const knobLimit = bounds.width * 0.29;
+    joystickKnob.style.transform = `translate(${x * knobLimit}px, ${y * knobLimit}px)`;
+  }
+
+  function releaseJoystick(event) {
+    if (event.pointerId !== joystick.pointerId) return;
+    joystick.active = false;
+    joystick.pointerId = null;
+    joystick.x = 0;
+    joystick.y = 0;
+    joystickKnob.style.transform = "translate(0, 0)";
+  }
+
+  if (joystickBase && joystickKnob) {
+    joystickBase.addEventListener("pointerdown", event => {
+      if (joystick.active) return;
+      event.preventDefault();
+      joystick.active = true;
+      joystick.pointerId = event.pointerId;
+      destination = null;
+      joystickBase.setPointerCapture(event.pointerId);
+      updateJoystick(event);
+    });
+    joystickBase.addEventListener("pointermove", event => {
+      if (joystick.active && event.pointerId === joystick.pointerId) {
+        event.preventDefault();
+        updateJoystick(event);
+      }
+    });
+    joystickBase.addEventListener("pointerup", releaseJoystick);
+    joystickBase.addEventListener("pointercancel", releaseJoystick);
+    joystickBase.addEventListener("lostpointercapture", releaseJoystick);
+  }
+
   window.addEventListener("keydown", event => {
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) {
@@ -359,7 +423,8 @@
           player: { x: player.x, y: player.y },
           camera: { x: camera.x, y: camera.y },
           world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
-          viewport: { width: WIDTH, height: HEIGHT }
+          viewport: { width: WIDTH, height: HEIGHT },
+          joystick: { active: joystick.active, x: joystick.x, y: joystick.y }
         })
       })
     });
