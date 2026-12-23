@@ -45,11 +45,13 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Feature | Current status |
 |---|---|
 | Playable game | Not yet playable; initial visual foundation only |
-| HTML game page | Implemented; browser verification pending |
-| Responsive page styling | Implemented; desktop/mobile verification pending |
-| Canvas rendering / game loop | Initial implementation added; browser verification pending |
+| HTML game page | Implemented and verified loading in Android browser |
+| Responsive page styling | Implemented and visually verified on Android |
+| Canvas rendering / game loop | Implemented and verified rendering in Android browser |
 | Pixel-art test scene | Initial placeholder scene added; not final game art |
-| Player movement | Not started |
+| Player movement | Keyboard movement and collision checks implemented; browser testing pending |
+| Tap-to-move | Basic pointer/touch destination movement implemented; browser testing pending |
+| Camera tracking | Not started |
 | World map / regions | Not started |
 | NPCs / world simulation | Not started |
 | Adventurers Guild / party system | Not started |
@@ -58,18 +60,18 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Combat / magic | Not started |
 | Inventory / equipment | Not started |
 | Economy / crafting / property | Not started |
-| Mobile controls / responsive gameplay | Not started |
+| Mobile controls / responsive gameplay | Responsive page verified; tap-to-move implemented; virtual joystick and gameplay layout still pending |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| GitHub Pages deployment | Not verified / not yet configured |
+| GitHub Pages deployment | Enabled and live page confirmed by user on Android |
 
 ## 5. Testing
 
-- Initial source files were reviewed for structure, but no automated browser test has been run.
-- The Canvas scene has not yet been verified in a live browser on desktop or Android.
-- No player movement or actual gameplay has been implemented yet.
+- User confirmed the live GitHub Pages page loads successfully in an Android browser and supplied a screenshot of the rendered prototype.
+- The responsive page and Canvas scene are visually verified on Android; desktop browser verification remains pending.
+- Keyboard movement, tap-to-move and basic collision logic have now been added, but movement has not yet been browser-tested by the user.
 - No save/load behavior has been tested.
-- GitHub Pages deployment has not yet been configured or verified.
+- GitHub Pages is enabled, and the user confirmed the published page is live.
 
 ## 6. Proposed first playable milestone
 
@@ -83,9 +85,9 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Verify the first Canvas prototype in a live browser on desktop and Android.
-2. Implement player movement, camera tracking and collision boundaries.
-3. Add keyboard controls, then mobile joystick and tap-to-move.
+1. Test keyboard movement, tap-to-move and obstacle collisions in the live browser.
+2. Add camera tracking and a larger scrolling world area.
+3. Add a mobile virtual joystick and refine touch controls.
 4. Turn the test scene into the first small Greenvale map.
 5. Add basic NPCs and written interactions.
 6. Add inventory foundations and item data structures.
