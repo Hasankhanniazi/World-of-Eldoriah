@@ -53,3 +53,27 @@ test("solid tree, house and world boundaries block movement", async ({ page }) =
   expect(checks.outsideWorld).toBe(false);
   expect(checks.openGrass).toBe(true);
 });
+
+
+test("virtual joystick moves the player and releases cleanly", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?test=1");
+  const joystick = page.locator("#virtual-joystick");
+  await expect(joystick).toBeVisible();
+  const before = await page.evaluate(() => window.__ELDORIAH_TEST__.snapshot().player);
+  const bounds = await joystick.boundingBox();
+  const startX = bounds.x + bounds.width / 2;
+  const startY = bounds.y + bounds.height / 2;
+
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX + bounds.width * 0.28, startY, { steps: 5 });
+  await page.waitForTimeout(300);
+
+  const moving = await page.evaluate(() => window.__ELDORIAH_TEST__.snapshot());
+  expect(moving.joystick.active).toBe(true);
+  expect(moving.player.x).toBeGreaterThan(before.x + 10);
+
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => window.__ELDORIAH_TEST__.snapshot().joystick.active)).toBe(false);
+});
