@@ -30,13 +30,19 @@
           <h2>Greenvale Meadow</h2>
         </div>
       </div>
-      <canvas id="game-canvas" width="480" height="270" aria-label="A pixel-art preview of a peaceful village meadow">
-        Your browser does not support the HTML Canvas element.
-      </canvas>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="480" height="270" aria-label="A pixel-art preview of a peaceful village meadow">
+          Your browser does not support the HTML Canvas element.
+        </canvas>
+        <div id="virtual-joystick" class="virtual-joystick" role="group" aria-label="Movement joystick">
+          <span class="joystick-ring" aria-hidden="true"></span>
+          <span id="joystick-knob" class="joystick-knob" aria-hidden="true"></span>
+        </div>
+      </div>
       <div class="scene-footer">
         <span><span class="tiny-sun" aria-hidden="true">☀</span> A quiet day in Eldoriah</span>
-        <span class="controls-hint">Tap to move · WASD / arrow keys</span>
-        <span class="version">Prototype 0.3</span>
+        <span class="controls-hint">Tap to move · Joystick / WASD / arrow keys</span>
+        <span class="version">Prototype 0.4</span>
       </div>
     </section>
 
