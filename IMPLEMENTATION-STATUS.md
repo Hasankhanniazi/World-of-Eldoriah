@@ -23,7 +23,9 @@
 ## 3. Confirmed design areas
 
 The following areas have design decisions recorded in `GAME-DESIGN.md`:
-- Game identity, genre, art style and top-down camera.
+- Game identity, isekai genre direction, art style and top-down camera.
+- Inns/taverns as resting and social hubs, plus independent NPC adventurers.
+- Fixed item stack limits; backpack upgrades add inventory slots rather than increasing stack sizes.
 - Browser-first, GitHub Pages, free-first technology direction.
 - Connected regions, walking-only travel, fog of war and gradual expansion.
 - Desktop controls and mobile landscape-first design with portrait support.
