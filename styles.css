@@ -81,6 +81,21 @@ h1 span { color: #d8e79d; }
   font-size: 11px;
   white-space: nowrap;
 }
+
+.fullscreen-toggle {
+  padding: 8px 11px;
+  border: 1px solid rgba(205, 218, 155, 0.3);
+  border-radius: 999px;
+  color: #e5edcf;
+  background: #263d30;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fullscreen-toggle:hover { background: #34513d; }
+.fullscreen-toggle:focus-visible { outline: 2px solid #d8e79d; outline-offset: 3px; }
+
 .status-dot {
   width: 7px;
   height: 7px;
@@ -158,7 +173,7 @@ h1 span { color: #d8e79d; }
   border-radius: 50%;
   background: rgba(216, 231, 157, 0.78);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-  transform: translate(0, 0);
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
@@ -197,6 +212,44 @@ h2 {
   color: #819188;
   font-size: 11px;
 }
+
+
+/* Optional immersive mode: preserve the 16:9 game image without stretching. */
+.game-shell:fullscreen {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 8px;
+  background: #101d1a;
+}
+.game-shell:fullscreen .game-header { flex: 0 0 auto; }
+.game-shell:fullscreen .game-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px;
+}
+.game-shell:fullscreen .canvas-wrap {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game-shell:fullscreen #game-canvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+}
+.game-shell:fullscreen .scene-heading { top: 12px; left: 12px; }
+.game-shell:fullscreen .scene-footer { flex: 0 0 auto; }
+.game-shell:fullscreen .game-footer { display: none; }
 
 @media (max-width: 700px), (pointer: coarse) {
   .virtual-joystick { display: block; }
