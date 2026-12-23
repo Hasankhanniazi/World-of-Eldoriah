@@ -20,9 +20,11 @@
         </div>
       </div>
       <div class="build-label"><span class="status-dot"></span> Early development</div>
+      <button id="fullscreen-toggle" class="fullscreen-toggle" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶ Fullscreen</button>
     </header>
 
     <section class="game-frame" aria-label="Game preview">
+      <div class="canvas-wrap">
       <div class="scene-heading">
         <span class="scene-pin" aria-hidden="true">⌖</span>
         <div>
@@ -30,7 +32,6 @@
           <h2>Greenvale Meadow</h2>
         </div>
       </div>
-      <div class="canvas-wrap">
         <canvas id="game-canvas" width="480" height="270" aria-label="A pixel-art preview of a peaceful village meadow">
           Your browser does not support the HTML Canvas element.
         </canvas>
