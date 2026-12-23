@@ -1,0 +1,12 @@
+{
+  "name": "world-of-eldoriah",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-based fantasy RPG prototype",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

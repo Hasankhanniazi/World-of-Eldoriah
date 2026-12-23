@@ -10,7 +10,7 @@ A peaceful 16-bit open-world fantasy RPG featuring villages, exploration, carava
 
 ## Project status
 
-The project has moved from design into its first implementation stage. The initial responsive game page and Canvas scene are now in the repository. The early prototype now includes tap-to-move, keyboard movement, basic obstacle collision and a larger scrolling test meadow with a follow camera. It is still a foundation rather than a complete playable RPG; the new camera needs browser testing, and gameplay systems remain to be built.
+The project has moved from design into its first implementation stage. The prototype includes tap-to-move, keyboard movement, obstacle collision and a larger scrolling meadow with a follow camera. The user has confirmed the camera centring and previously faulty tree collision are now working on Android. Automated Playwright browser checks have been added and run through GitHub Actions on pushes and pull requests. This is still a foundation rather than a complete playable RPG.
 
 ## First prototype files
 

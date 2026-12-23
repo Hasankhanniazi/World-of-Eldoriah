@@ -344,7 +344,24 @@
     updatePlayer(deltaSeconds);
     updateCamera();
     drawScene();
-    window.requestAnimationFrame(frame);
+  
+  // A read-only test snapshot is available only when the explicit test query is used.
+  // Normal game visitors do not receive this testing interface.
+  if (new URLSearchParams(window.location.search).has("test")) {
+    Object.defineProperty(window, "__ELDORIAH_TEST__", {
+      configurable: false,
+      value: Object.freeze({
+        snapshot: () => ({
+          player: { x: player.x, y: player.y },
+          camera: { x: camera.x, y: camera.y },
+          world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
+          viewport: { width: WIDTH, height: HEIGHT }
+        })
+      })
+    });
+  }
+
+  window.requestAnimationFrame(frame);
   }
 
   window.requestAnimationFrame(frame);

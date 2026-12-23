@@ -1,6 +1,6 @@
 # World of Eldoriah — Implementation Status
 
-> Last updated: 2026-12-23  
+> Last updated: 2026-12-24  
 > This file records repository and implementation facts. Design agreement does not mean a feature has been coded.
 
 ## 1. Repository baseline
@@ -51,7 +51,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Pixel-art test scene | Initial placeholder scene added; not final game art |
 | Player movement | Keyboard and tap-to-move confirmed working by user on Android |
 | Tap-to-move | Confirmed working by user on Android; destination changes when tapping grass |
-| Camera tracking | Basic follow camera implemented for a 960 × 540 scrolling test world; browser testing pending |
+| Camera tracking | Follow camera centres the player where world bounds allow; user confirmed centring and edge clamping on Android |
 | World map / regions | Larger scrolling test meadow added; designed regions and map progression not started |
 | NPCs / world simulation | Not started |
 | Adventurers Guild / party system | Not started |
@@ -63,7 +63,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Mobile controls / responsive gameplay | Responsive page verified; tap-to-move implemented; virtual joystick and gameplay layout still pending |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| GitHub Pages deployment | Enabled and live page confirmed by user on Android |
+| Automated browser tests | Playwright smoke, keyboard movement, camera-follow and pointer-input checks added; GitHub Actions run pending |\n| GitHub Pages deployment | Enabled and live page confirmed by user on Android |
 
 ## 5. Testing
 
