@@ -8,17 +8,16 @@
 - Repository: `Hasankhanniazi/World-of-Eldoriah`
 - Default branch: `main`
 - Initial hosting plan: GitHub Pages.
-- At the start of this documentation update, the repository contained only `README.md`.
-- No playable game code was present in the inspected baseline.
+- Initial repository baseline: only `README.md` was present. The first game source files have since been added.
 
 ## 2. Documentation status
 
 | Document | Status |
 |---|---|
-| `README.md` | Existing; being updated with project/document links |
+| `README.md` | Updated with project documents and current prototype status |
 | `GAME-DESIGN.md` | Created in this documentation update; records agreed design and open decisions |
 | `MASTER-PROMPT.md` | Created in this documentation update; records development instructions |
-| `IMPLEMENTATION-STATUS.md` | Created in this documentation update; tracks actual progress |
+| `IMPLEMENTATION-STATUS.md` | Tracks actual progress, testing and pending work |
 
 ## 3. Confirmed design areas
 
@@ -61,10 +60,11 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 
 ## 5. Testing
 
-- No gameplay tests have been run because the game implementation has not started.
-- No desktop or mobile gameplay compatibility has been verified.
+- Initial source files were reviewed for structure, but no automated browser test has been run.
+- The Canvas scene has not yet been verified in a live browser on desktop or Android.
+- No player movement or actual gameplay has been implemented yet.
 - No save/load behavior has been tested.
-- The documentation update itself must not be described as a playable-game milestone.
+- GitHub Pages deployment has not yet been configured or verified.
 
 ## 6. Proposed first playable milestone
 
@@ -78,14 +78,13 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Confirm the documentation baseline and agree any remaining foundational design decisions.
-2. Establish a minimal responsive HTML/CSS/JavaScript Canvas application.
-3. Implement rendering, camera and basic player movement.
-4. Build a small test map and collision boundaries.
-5. Add mobile joystick and tap-to-move controls.
-6. Add the first village and basic NPC interactions.
-7. Add inventory foundations and item data structures.
-8. Add local save/load with three character slots, then export/import.
-9. Expand carefully with quests, caravans, crafting and other systems.
+1. Verify the first Canvas prototype in a live browser on desktop and Android.
+2. Implement player movement, camera tracking and collision boundaries.
+3. Add keyboard controls, then mobile joystick and tap-to-move.
+4. Turn the test scene into the first small Greenvale map.
+5. Add basic NPCs and written interactions.
+6. Add inventory foundations and item data structures.
+7. Add local save/load with three character slots, then export/import.
+8. Expand carefully with quests, caravans, crafting and other systems.
 
 The order may change when dependencies or testing show a better approach. Each stage must be tested and recorded before moving on.
