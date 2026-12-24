@@ -314,3 +314,42 @@ test("Greenvale removes the tree that stood in the southern road", async ({ page
   expect(map.objects).toContainEqual(["birch2", 500, 1350]);
   expect(map.objects).not.toContainEqual(["birch2", 800, 1300]);
 });
+
+test("Greenvale replacement well loads the uploaded transparent PNG artwork", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const well = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().well);
+  expect(well.loaded).toBe(true);
+  expect(well.width).toBeGreaterThan(500);
+  expect(well.height).toBeGreaterThan(500);
+  expect(await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.customWellArtwork)).toBe(true);
+});
+
+test("Greenvale joystick pressure controls walking speed instead of jumping to full speed", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const base = page.locator("#virtual-joystick");
+  const bounds = await base.boundingBox();
+  const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+  const start = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + bounds.width * 0.12, y, { steps: 4 });
+  await page.waitForTimeout(400);
+  const slowX = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x);
+  await page.mouse.up();
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const fullBounds = await base.boundingBox();
+  const fx = fullBounds.x + fullBounds.width / 2, fy = fullBounds.y + fullBounds.height / 2;
+  const fullStart = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x);
+  await page.mouse.move(fx, fy);
+  await page.mouse.down();
+  await page.mouse.move(fx + fullBounds.width * 0.28, fy, { steps: 4 });
+  await page.waitForTimeout(400);
+  const fullX = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x);
+  await page.mouse.up();
+  expect(slowX - start).toBeGreaterThan(0);
+  expect(fullX - fullStart).toBeGreaterThan((slowX - start) * 1.8);
+});
