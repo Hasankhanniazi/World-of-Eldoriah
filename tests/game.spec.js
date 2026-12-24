@@ -138,3 +138,19 @@ test("fullscreen control is available and does not force fullscreen on page load
   await expect(toggle).toHaveText(/Fullscreen/);
   expect(await page.evaluate(() => document.fullscreenElement === null)).toBe(true);
 });
+
+
+test("Greenvale Village map exposes its named landmarks and reusable scenery data", async ({ page }) => {
+  await page.goto("/?test=1");
+  const map = await page.evaluate(() => window.__ELDORIAH_TEST__.snapshot().map);
+  expect(map.name).toBe("Greenvale Village");
+  expect(map.buildings).toHaveLength(6);
+  expect(map.buildings).toContain("Greenvale Inn");
+  expect(map.buildings).toContain("Greenvale Market");
+  expect(map.treeCount).toBeGreaterThanOrEqual(20);
+
+  const clearVillageGreen = await page.evaluate(() =>
+    window.__ELDORIAH_TEST__.canMoveTo(470, 250)
+  );
+  expect(clearVillageGreen).toBe(true);
+});
