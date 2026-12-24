@@ -63,80 +63,64 @@
     }
   }
 
-  function drawPath() {
-    // Packed earth lanes with dark edging, worn wheel ruts and scattered
-    // cobbles that visually connect the village's little districts.
-    rect(0, 262, WORLD_WIDTH, 48, "#98764e");
-    rect(0, 266, WORLD_WIDTH, 40, "#c4a477");
-    rect(438, 0, 44, WORLD_HEIGHT, "#98764e");
-    rect(442, 0, 36, WORLD_HEIGHT, "#c4a477");
-    rect(340, 174, 210, 38, "#98764e");
-    rect(344, 178, 202, 30, "#c4a477");
-    rect(548, 284, 112, 38, "#98764e");
-    rect(552, 288, 104, 30, "#c4a477");
-    rect(248, 304, 38, 94, "#98764e");
-    rect(252, 306, 30, 88, "#c4a477");
-    rect(478, 88, 94, 34, "#98764e");
-    rect(482, 92, 86, 26, "#c4a477");
-    rect(478, 386, 124, 34, "#98764e");
-    rect(482, 390, 116, 26, "#c4a477");
-    for (let x = 8; x < WORLD_WIDTH; x += 74) {
-      const y = 273 + ((x / 74) % 2) * 17;
-      rect(x, y, 26, 2, "#b18d61");
-      rect(x + 5, y + 5, 2, 2, "#e0c493");
-      rect(x + 34, y + 10, 8, 3, "#d7bd91");
+  function drawStone(x, y, w, h, color, seed = 0) {
+    const n = (seed * 17) % 3;
+    context.fillStyle = color; context.beginPath();
+    context.moveTo(x + 1 + n, y); context.lineTo(x + w - 2, y + (seed % 2));
+    context.lineTo(x + w, y + h * 0.45); context.lineTo(x + w - 2 - n, y + h);
+    context.lineTo(x + 2, y + h - 1); context.lineTo(x, y + h * 0.55);
+    context.closePath(); context.fill();
+    context.strokeStyle = "rgba(92,68,43,.42)"; context.lineWidth = .7; context.stroke();
+    rect(x + 2, y + 1, Math.max(2, w * .35), 1, "rgba(255,239,190,.28)");
+  }
+  function drawCobblePatch(x, y, width, height, seed = 0) {
+    let row = 0;
+    for (let py = y + 2; py < y + height - 5; py += 10) {
+      const offset = (row % 2) * 7; let col = 0;
+      for (let px = x + 2 - offset; px < x + width - 7; px += 15) {
+        const sx = px + ((col * 3 + row * 5 + seed) % 4);
+        const sy = py + ((col + seed) % 3);
+        const colors = ["#d8c394","#cdb786","#c4ad7b","#e0cca0","#bda477"];
+        drawStone(sx, sy, 12 + ((col + row) % 3), 7 + ((col * 2 + row) % 3), colors[(col * 7 + row * 11 + seed) % 5], col + row + seed);
+        col++;
+      } row++;
     }
-    for (let y = 12; y < WORLD_HEIGHT; y += 76) {
-      const x = 449 + ((y / 76) % 2) * 12;
-      rect(x, y, 2, 22, "#b18d61");
-      rect(x + 7, y + 8, 3, 8, "#ddc18f");
+  }
+  function drawPath() {
+    const paths = [[0,262,WORLD_WIDTH,48],[438,0,44,WORLD_HEIGHT],[340,174,210,38],[548,284,112,38],[248,304,38,94],[478,88,94,34],[478,386,124,34]];
+    for (let i=0;i<paths.length;i++) {
+      const [x,y,w,h]=paths[i];
+      rect(x,y,w,h,"#8f704d"); rect(x+2,y+2,w-4,h-4,"#b99a6b"); rect(x+3,y+3,w-6,h-6,"#cbb487");
+      drawCobblePatch(x+1,y+1,w-2,h-2,i*13);
+      for(let k=0;k<Math.floor(w/31);k++) rect(x+8+k*31,y+h-3,7,2,"#a88b61");
     }
   }
 
   function drawTree(x, y, size = 1) {
-    const s = size;
-    rect(x + 3 * s, y + 27 * s, 23 * s, 6 * s, "rgba(34, 54, 34, 0.24)");
-    rect(x + 10 * s, y + 18 * s, 8 * s, 15 * s, "#68482f");
-    rect(x + 12 * s, y + 19 * s, 3 * s, 11 * s, "#91613b");
-    rect(x + 2 * s, y + 10 * s, 22 * s, 15 * s, "#244b34");
-    rect(x + 5 * s, y + 5 * s, 20 * s, 17 * s, "#315f3e");
-    rect(x + 9 * s, y + 1 * s, 15 * s, 15 * s, "#3f7546");
-    rect(x + 4 * s, y + 12 * s, 8 * s, 7 * s, "#477f49");
-    rect(x + 13 * s, y + 6 * s, 8 * s, 6 * s, "#5a914d");
-    rect(x + 7 * s, y + 3 * s, 5 * s, 4 * s, "#78a95a");
-    rect(x + 19 * s, y + 15 * s, 4 * s, 4 * s, "#6a9d4d");
-    rect(x + 4 * s, y + 20 * s, 5 * s, 3 * s, "#284f37");
+    const z=size;
+    rect(x+1*z,y+27*z,27*z,7*z,"rgba(28,49,31,.30)");
+    rect(x+10*z,y+18*z,8*z,16*z,"#60452f"); rect(x+12*z,y+19*z,3*z,12*z,"#987047");
+    const clusters=[[1,10,16,13,"#244d34"],[7,5,18,16,"#2e653b"],[14,2,15,15,"#397743"],[4,13,14,12,"#326d3c"],[15,12,14,12,"#285a37"],[9,0,13,12,"#4a8746"]];
+    for(const [cx,cy,cw,ch,c] of clusters){rect(x+cx*z,y+cy*z,cw*z,ch*z,c);rect(x+(cx+3)*z,y+(cy+2)*z,Math.max(3,cw*.38)*z,Math.max(2,ch*.22)*z,"#61994c");}
+    for(let i=0;i<9;i++){const lx=x+((i*11+5)%25)*z,ly=y+((i*7+3)%21)*z;rect(lx,ly,2*z,2*z,i%3===0?"#a4c965":i%3===1?"#78ad50":"#4d8745");}
+    rect(x+5*z,y+22*z,5*z,2*z,"#1f4b32");rect(x+20*z,y+19*z,4*z,3*z,"#1f4b32");
   }
 
   function drawHouse(x, y, scale = 1) {
-    const s = scale;
-    rect(x + 1 * s, y + 30 * s, 62 * s, 8 * s, "rgba(39, 53, 34, 0.28)");
-    rect(x + 7 * s, y + 13 * s, 51 * s, 25 * s, "#8e704d");
-    rect(x + 10 * s, y + 15 * s, 45 * s, 21 * s, "#e0c995");
-    rect(x + 12 * s, y + 16 * s, 41 * s, 3 * s, "#f0ddb0");
-    rect(x + 7 * s, y + 12 * s, 52 * s, 5 * s, "#6f4938");
-    rect(x + 2 * s, y + 8 * s, 62 * s, 7 * s, "#704238");
-    rect(x + 7 * s, y + 4 * s, 52 * s, 7 * s, "#985542");
-    rect(x + 14 * s, y, 39 * s, 6 * s, "#b66a4e");
-    rect(x + 18 * s, y + 1 * s, 30 * s, 3 * s, "#ca8060");
-    for (let row = 0; row < 2; row += 1) {
-      for (let col = 0; col < 6; col += 1) {
-        rect(x + (9 + col * 8) * s, y + (5 + row * 4) * s, 5 * s, 2 * s, row ? "#81483c" : "#d18a67");
-      }
-    }
-    rect(x + 44 * s, y - 7 * s, 7 * s, 10 * s, "#8b5947");
-    rect(x + 43 * s, y - 8 * s, 9 * s, 2 * s, "#c18a69");
-    rect(x + 29 * s, y + 23 * s, 10 * s, 15 * s, "#553a2c");
-    rect(x + 31 * s, y + 25 * s, 6 * s, 13 * s, "#81563a");
-    rect(x + 34 * s, y + 29 * s, 1 * s, 1 * s, "#e5c77e");
-    rect(x + 13 * s, y + 20 * s, 9 * s, 8 * s, "#476f70");
-    rect(x + 44 * s, y + 20 * s, 9 * s, 8 * s, "#476f70");
-    rect(x + 16 * s, y + 20 * s, 2 * s, 8 * s, "#d8d7ad");
-    rect(x + 13 * s, y + 23 * s, 9 * s, 2 * s, "#d8d7ad");
-    rect(x + 47 * s, y + 20 * s, 2 * s, 8 * s, "#d8d7ad");
-    rect(x + 44 * s, y + 23 * s, 9 * s, 2 * s, "#d8d7ad");
-    rect(x + 8 * s, y + 16 * s, 2 * s, 21 * s, "#76513a");
-    rect(x + 54 * s, y + 16 * s, 2 * s, 21 * s, "#76513a");
+    const z=scale;
+    rect(x+1*z,y+31*z,64*z,8*z,"rgba(35,48,31,.30)");
+    rect(x+6*z,y+14*z,54*z,25*z,"#66513c");rect(x+9*z,y+15*z,48*z,22*z,"#d7bd8b");
+    for(let i=0;i<7;i++){rect(x+(8+i*7)*z,y+33*z,6*z,4*z,i%2?"#8e8a78":"#a49c83");rect(x+(8+i*7)*z,y+33*z,4*z,1*z,"#c6bda0");}
+    rect(x+10*z,y+17*z,45*z,2*z,"#ead5a8");
+    rect(x+1*z,y+8*z,64*z,8*z,"#563b32");rect(x+5*z,y+4*z,56*z,8*z,"#754438");
+    rect(x+12*z,y,43*z,7*z,"#a75b43");rect(x+16*z,y+1*z,34*z,3*z,"#c47755");
+    for(let row=0;row<3;row++)for(let col=0;col<7;col++){const rx=x+(8+col*7+(row%2)*2)*z,ry=y+(5+row*3)*z;rect(rx,ry,5*z,2*z,(row+col)%3===0?"#c77a58":(row+col)%2?"#9a5140":"#b9664b");rect(rx,ry,3*z,1*z,"rgba(255,208,151,.22)");}
+    rect(x+7*z,y+14*z,3*z,24*z,"#765039");rect(x+55*z,y+14*z,3*z,24*z,"#765039");
+    rect(x+10*z,y+18*z,45*z,2*z,"#916442");rect(x+10*z,y+31*z,45*z,2*z,"#916442");
+    rect(x+28*z,y+23*z,12*z,16*z,"#50392d");rect(x+30*z,y+25*z,8*z,13*z,"#81563a");rect(x+35*z,y+30*z,1.5*z,1.5*z,"#e4c77d");
+    rect(x+26*z,y+38*z,16*z,3*z,"#9c927b");rect(x+27*z,y+38*z,14*z,1*z,"#d0c5a6");
+    for(const wx of [13,45]){rect(x+wx*z,y+20*z,10*z,9*z,"#493d31");rect(x+(wx+1)*z,y+21*z,8*z,7*z,"#a9d0c4");rect(x+(wx+4)*z,y+21*z,2*z,7*z,"#e7e1bd");rect(x+(wx+1)*z,y+24*z,8*z,1.5*z,"#e7e1bd");rect(x+(wx-1)*z,y+19*z,12*z,2*z,"#765039");rect(x+(wx-1)*z,y+29*z,12*z,2*z,"#765039");}
+    rect(x+45*z,y-7*z,7*z,11*z,"#765143");rect(x+44*z,y-8*z,9*z,2*z,"#c4a184");rect(x+17*z,y+1*z,29*z,1*z,"rgba(255,218,170,.35)");
   }
 
   function drawSign(x, y) {
@@ -317,20 +301,12 @@
   }
 
   function drawWell(x, y) {
-    rect(x - 18, y + 10, 36, 7, "rgba(39, 53, 34, 0.25)");
-    rect(x - 15, y + 3, 30, 13, "#777968");
-    rect(x - 12, y, 24, 13, "#b8b49d");
-    rect(x - 9, y + 3, 18, 8, "#355f60");
-    rect(x - 7, y + 4, 13, 2, "#77a9a2");
-    for (let i = 0; i < 6; i += 1) {
-      rect(x - 12 + i * 4, y, 3, 3, i % 2 ? "#d4cdb2" : "#918f7d");
-    }
-    rect(x - 17, y - 5, 4, 19, "#765338");
-    rect(x + 13, y - 5, 4, 19, "#765338");
-    rect(x - 19, y - 7, 38, 4, "#5f4936");
-    rect(x - 15, y - 10, 30, 3, "#a47b4d");
-    rect(x - 13, y - 12, 26, 3, "#c2965d");
-    rect(x - 1, y - 2, 2, 12, "#d2bd86");
+    rect(x-21,y+12,42,7,"rgba(35,48,31,.25)");
+    context.fillStyle="#6d6b60";context.beginPath();context.ellipse(x,y+5,19,11,0,0,Math.PI*2);context.fill();
+    context.fillStyle="#c4c0aa";context.beginPath();context.ellipse(x,y+2,18,10,0,0,Math.PI*2);context.fill();
+    context.fillStyle="#243b3c";context.beginPath();context.ellipse(x,y+1,13,6,0,0,Math.PI*2);context.fill();
+    for(let row=0;row<2;row++)for(let i=0;i<8;i++){const a=i/8*Math.PI*2+(row%2)*.18,sx=x+Math.cos(a)*15,sy=y+Math.sin(a)*7+3+row*5;rect(sx-3,sy-2,6,4,(i+row)%3===0?"#a6a18d":(i+row)%2?"#d4cfb9":"#bbb6a2");rect(sx-2,sy-2,3,1,"rgba(255,255,235,.38)");}
+    rect(x-17,y-13,4,29,"#68472f");rect(x+13,y-13,4,29,"#68472f");rect(x-18,y-15,36,4,"#49382c");rect(x-15,y-17,30,3,"#9a7046");rect(x-13,y-19,26,3,"#bd9059");rect(x-1,y-14,2,17,"#d3bd88");rect(x+1,y-14,1,17,"#80613d");rect(x-2,y-2,4,2,"#d6c18b");
   }
 
   function drawFence(x, y, length, vertical = false) {
