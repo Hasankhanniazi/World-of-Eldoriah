@@ -333,3 +333,14 @@ The order may change when dependencies or testing show a better approach. Each s
 - Added a regression assertion so that planter cannot silently return to its old position.
 - **Run #39:** Passed. All 21 Playwright tests passed, including the additional planter-position assertion, and GitHub Pages deployment succeeded.
 - **What it established:** The remaining planter is now clear of the diagonal road in the map data; the complete preview build and deployment passed. The well and market artwork still require the user's visual confirmation on Android.
+
+
+### Greenvale road-edge layout correction — prepared after Run #39
+
+- User visual review found that one planter still slightly overlapped a road, the relocated birch tree sat in front of a house/on another road, and the market stalls were too far from the road. The two south-side stalls had also been rotated upside down because the source PNGs are directional artwork.
+- Moved the four planters closest to roads farther onto grass, including the planter at (950,810), and added exact-position regression checks.
+- Moved the birch tree from (800,1300) to (500,1350), away from the road network and nearby house frontage.
+- Rebuilt the five-stall row along the north edge of the main east-west road at Y=690. All five retain their original upright PNG orientation and face south toward the road; no 180-degree rotation is used.
+- Updated depth-order and layout tests to match the single-side market arrangement.
+- **Well artwork:** The hand-drawn Canvas replacement was rejected by the user as inconsistent with the village. A new standalone pixel-art well asset has been prepared as a candidate, but it has not yet been integrated. Do not treat the well as fixed until the replacement asset is added and visually approved.
+- **Status:** Changes await browser workflow validation and Android visual review.

@@ -233,7 +233,7 @@ test("Greenvale preview draws the player between foreground and background scene
   const playerIndex = order.indexOf("player");
   expect(playerIndex).toBeGreaterThan(0);
   expect(order.slice(0, playerIndex).some(name => name === "well" || name === "bench")).toBe(true);
-  expect(order.slice(playerIndex + 1).some(name => name === "stall_flower" || name === "stall_cloth")).toBe(true);
+  expect(order.slice(0, playerIndex).filter(name => name.startsWith("stall_")).length).toBe(5);
 });
 
 test("Greenvale street lanterns have narrow post collisions and do not block the road centre", async ({ page }) => {
@@ -285,9 +285,10 @@ test("Greenvale planters sit beside the central road, not on its centre line", a
   await page.goto("/greenvale-preview.html?test=1");
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
   const planters = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.planterLayout());
-  expect(planters).toContainEqual([850, 650]);
-  expect(planters).toContainEqual([950, 810]);
-  expect(planters).toContainEqual([1490, 340]);
+  expect(planters).toContainEqual([850, 620]);
+  expect(planters).toContainEqual([1000, 880]);
+  expect(planters).toContainEqual([1560, 340]);
+  expect(planters).toContainEqual([1180, 1100]);
   expect(planters).not.toContainEqual([1455, 379]);
   expect(planters).not.toContainEqual([900, 670]);
   expect(planters).not.toContainEqual([900, 790]);
@@ -298,11 +299,11 @@ test("Greenvale central market stalls line the road edges and face the road", as
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
   const stalls = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.marketLayout());
   expect(stalls).toEqual([
-    ["stall_fruit", 760, 660, 0],
-    ["stall_veg", 1000, 660, 0],
-    ["stall_bread", 1150, 660, 0],
-    ["stall_flower", 760, 820, 180],
-    ["stall_cloth", 1000, 820, 180]
+    ["stall_fruit", 650, 690, 0],
+    ["stall_veg", 800, 690, 0],
+    ["stall_bread", 950, 690, 0],
+    ["stall_flower", 1100, 690, 0],
+    ["stall_cloth", 1250, 690, 0]
   ]);
 });
 
@@ -310,6 +311,6 @@ test("Greenvale removes the tree that stood in the southern road", async ({ page
   await page.goto("/greenvale-preview.html?test=1");
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
   const map = await page.evaluate(async () => await (await fetch("./assets/greenvale/map.json")).json());
-  expect(map.objects).toContainEqual(["birch2", 800, 1300]);
-  expect(map.objects).not.toContainEqual(["birch2", 749, 1223]);
+  expect(map.objects).toContainEqual(["birch2", 500, 1350]);
+  expect(map.objects).not.toContainEqual(["birch2", 800, 1300]);
 });
