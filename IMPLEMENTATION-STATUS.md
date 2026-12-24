@@ -241,3 +241,21 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 7. Expand carefully with NPC routines, caravans, guild systems, crafting and other features.
 
 The order may change when dependencies or testing show a better approach. Each stage must be tested and recorded before moving on.
+
+
+### Runs #29–#30 — Cache Greenvale scenery for smoother mobile rendering
+
+- **Result:** Both runs passed, including browser checks and website deployment, as confirmed by the user.
+- **Run #29 commit:** `a88f3c308a48abb8dad9b2aab4de03bf434cf68b` — `Cache static Greenvale scenery to reduce mobile rendering load`.
+- **What changed:** Static ground, paths, buildings, trees, fixtures and other scenery are drawn once into an offscreen canvas. Each animation frame draws the cached scene plus only the moving player and destination marker.
+- **Run #30 commit:** `203712e519a218ee6f9bd3014feeea04ac44b101` — `Test cached static-scene rendering`.
+- **What changed:** Added a Playwright regression test confirming the cached-scene renderer is active.
+- **What it fixed:** The user tested the deployed game on Android and reported that it no longer lagged like before. This is a positive manual performance result; no FPS benchmark has been recorded.
+
+### Greenvale art direction and first environment-art pass
+
+- The approved visual reference is detailed, handcrafted top-down pixel art: irregular cobblestone paths, timber-and-stone cottages, layered tiled roofs, a masonry well, lush varied trees, flowers, gardens, fences, barrels and market props. Character artwork is not the current priority.
+- The first implementation pass replaces flat road strips with individually shaded irregular cobbles and adds richer roof shingles, timber framing, divided windows, stone foundations, layered foliage and masonry detail on the well.
+- **Commit:** `19f1d2a7e1857ddd7955d52d3926cbcb544ac7ce` — `Give Greenvale richer handcrafted pixel-art scenery`.
+- **Workflow result:** Not yet confirmed at the time of this documentation update. Do not treat the new art pass as deployed until its browser tests and Pages deployment are verified.
+- **Acceptance status:** This is an initial improvement, not the finished reference-quality art. The user must review the deployed result on Android before the art direction is accepted. Keep performance caching and existing collision/gameplay behaviour intact.
