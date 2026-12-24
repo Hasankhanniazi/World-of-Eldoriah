@@ -54,7 +54,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Pixel-art scene | First Greenvale Village scene implemented with a village green, connected roads, six named buildings, well, market stalls, fenced gardens, crop field, flowers and surrounding trees; still early placeholder-quality art |
 | Player movement | Keyboard movement and tap-to-move implemented |
 | Tap-to-move | Confirmed working by user on Android; tapping another patch changes destination |
-| Collision | Tree, house, sign and world-boundary collision implemented; user confirmed visible tree/house collision behaviour |
+| Collision | Buildings, trees, sign, well, market stalls, fenced garden borders and world boundaries have collision; user previously confirmed tree/house collision on Android; new village fixtures await physical Android testing |
 | Camera tracking | Follow camera centres the player where world boundaries allow; edge clamping and corrected tree collision were confirmed by user on Android |
 | World map / regions | First Greenvale Village map is implemented in the existing 960 × 540 scrolling world; connected wider regions and fog-of-war progression are not started |
 | NPCs / world simulation | Not started |
@@ -105,6 +105,7 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - The user tested tap-to-move, changing destinations, collision against trees and houses, camera following/centering and camera boundary behaviour on Android.
 - The user confirmed on Android that the joystick thumb rests in the centre, reaches its safe boundary and returns to centre on release; joystick movement works in all directions and diagonally, stops on release, and can be alternated with tap-to-move.
 - The user confirmed the optional fullscreen control expands the game in portrait and landscape and exits normally.
+- The new Greenvale Village map and its well, market-stall and fence collisions have passed automated browser tests, but the user has not yet reported a physical Android test of this latest village build.
 - The Playwright checks in runs #1–#6 are automated GitHub Actions tests. The Android checks are separate manual tests of the live game; do not describe the user as having manually run each Playwright workflow.
 - Keyboard movement is covered by automated browser tests; a separate physical-keyboard user test has not been recorded.
 - No save/load behaviour has been implemented or tested.
@@ -185,6 +186,15 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - **What changed:** Renamed the scene heading and canvas description from the placeholder meadow to Greenvale Village. Added a ninth Playwright test that checks the map name, six named buildings, at least twenty trees, and that the village green remains clear for movement.
 - **What it fixed/accomplished:** Added regression coverage for the first village map and confirmed its named landmarks are present without blocking the central green. No NPC or dialogue functionality was added.
 - [Run #22 — Greenvale map landmark test; browser checks and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51630194429)
+
+### Run #23 — Add collision for village fixtures and fences
+
+- **Result:** Passed. All nine Playwright browser checks passed, then the GitHub Pages deployment succeeded.
+- **Commit:** `ff8c83fdfa2b88f9f5b63500ac3caf90f512054e` — `Add collision for village fixtures and fences`.
+- **Files changed:** `src/main.js`, `tests/game.spec.js`.
+- **What changed:** Added solid collision areas for the central well, both market stalls, the crop-field fence and the small garden fence, alongside existing building/tree collisions. Extended the Greenvale regression test to confirm the well and market stall block movement while an open part of the village green remains walkable.
+- **What it fixed/accomplished:** Prevents the player from walking through key village fixtures and fence rails. All nine automated browser tests passed and the updated site deployed.
+- [Run #23 — village fixture/fence collision; browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51630534549)
 
 ## 6. Proposed first playable milestone
 
