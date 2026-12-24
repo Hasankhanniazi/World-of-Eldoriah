@@ -299,15 +299,15 @@ test("Greenvale central market stalls line the road edges and face the road", as
     ["stall_fruit", 760, 660, 0],
     ["stall_veg", 1000, 660, 0],
     ["stall_bread", 1150, 660, 0],
-    ["stall_flower", 760, 800, 180],
-    ["stall_cloth", 1000, 800, 180]
+    ["stall_flower", 760, 820, 180],
+    ["stall_cloth", 1000, 820, 180]
   ]);
 });
 
 test("Greenvale removes the tree that stood in the southern road", async ({ page }) => {
   await page.goto("/greenvale-preview.html?test=1");
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
-  const map = await (await page.request.get("/assets/greenvale/map.json")).json();
+  const map = await page.evaluate(async () => await (await fetch("./assets/greenvale/map.json")).json());
   expect(map.objects).toContainEqual(["birch2", 800, 1300]);
   expect(map.objects).not.toContainEqual(["birch2", 749, 1223]);
 });
