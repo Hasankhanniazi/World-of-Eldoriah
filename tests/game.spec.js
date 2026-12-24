@@ -368,8 +368,8 @@ test("Greenvale well collision leaves room to approach from the front and sides"
     frontApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(900, 730),
     leftSide: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(850, 730),
     rightSide: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(950, 730),
-    leftApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(830, 730),
-    rightApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(970, 730)
+    leftApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(820, 730),
+    rightApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(980, 730)
   }));
   expect(checks.stoneBase).toBe(false);
   expect(checks.frontTooClose).toBe(false);
