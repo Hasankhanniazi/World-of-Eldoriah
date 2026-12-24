@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Greenvale — World of Eldoriah</title>
+<meta name="claude:search" content="Greenvale, a top-down pixel art fantasy village map from World of Eldoriah. Drag to explore, pinch or use buttons to zoom, and show collision areas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}html,body{margin:0;height:100%;background:#24382b;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center}
+button{flex:1;max-width:150px;font:600 12px Georgia,serif;background:#e2d0a6;color:#302024;border:3px solid #603e2c;border-radius:6px;padding:7px 2px}</style></head><body>
+<canvas id="c" aria-label="Greenvale village map"></canvas>
+<nav><button id="o">Zoom out</button><button id="i">Zoom in</button><button id="h">Square</button><button id="k">Collision</button></nav>
+<script>
+const A=__A__,M=__M__,img=new Image(),c=document.getElementById('c'),g=c.getContext('2d');
+const bg=document.createElement('canvas'),b=bg.getContext('2d');bg.width=M.width;bg.height=M.height;
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const spr=(n,x,y,t=b)=>{const r=A[n].rect;t.drawImage(img,...r,Math.round(x),Math.round(y),r[2],r[3])};
+function along(p,step,f){for(let i=1;i<p.length;i++){const[a,d]=p[i-1],[e,h]=p[i],n=Math.ceil(Math.hypot(e-a,h-d)/step);for(let k=0;k<=n;k++)f(a+(e-a)*k/n,d+(h-d)*k/n)}}
+function disc(x,y,r){b.moveTo(x+r,y);b.arc(x,y,r,0,7)}
+function build(){
+ const tile=n=>{const q=document.createElement('canvas');q.width=q.height=96;spr(n,0,0,q.getContext('2d'));return b.createPattern(q,'repeat')};
+ const grass=tile('tex_grass'),cob=tile('tex_cobble'),[px,py]=M.plaza,[u,v,rx,ry]=M.pond;
+ b.fillStyle=grass;b.fillRect(0,0,M.width,M.height);b.lineCap=b.lineJoin='round';
+ const line=(p,w,f)=>{b.strokeStyle=f;b.lineWidth=w;b.beginPath();p.forEach(q=>b.lineTo(...q));b.stroke()},oval=(x,y,a,d,f)=>{b.fillStyle=f;b.beginPath();b.ellipse(x,y,a,d,0,0,7);b.fill()};
+ line(M.water,66,'#9a8a58');line(M.water,52,'#3a6c8a');line(M.water,34,'#4a92b0');oval(u,v,rx+9,ry+8,'#9a8a58');oval(u,v,rx,ry,'#4284a4');
+ const paths=[...M.dirt,...M.roads];
+ for(const[w,p]of paths)line(p,w*2+7,'#8a7440');oval(px,py,194,134,'#8a7440');
+ for(const[w,p]of paths)line(p,w*2,cob);oval(px,py,188,128,cob);
+ for(const[w,p]of paths)along(p,9,(x,y)=>{const a=rnd()*6.28;spr('stone'+(rnd()*4|0),x+Math.cos(a)*w-5,y+Math.sin(a)*w-4)});
+ const list=M.objects.slice().sort((p,q)=>(p[0]=='bridge'?-1:p[0]=='bunting'?p[2]+40:p[2])-(q[0]=='bridge'?-1:q[0]=='bunting'?q[2]+40:q[2]));
+ b.fillStyle='rgba(24,40,40,.28)';
+ for(const[n,x,y]of list){const[,,w,h]=A[n].rect;if(A[n].solid){b.beginPath();b.ellipse(x+w*.1,y-3,w*.52,Math.min(12,h*.16),0,0,7);b.fill()}spr(n,x-w/2,y-h)}
+}
+let z=1.5,tz=1.5,x=900,y=720,tx=x,ty=y,col=false,dirty=true;const P=new Map();
+const fit=()=>{const d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;dirty=true};
+const clamp=()=>{const d=devicePixelRatio||1,lo=Math.max(c.width/M.width,c.height/M.height)/d;tz=Math.max(lo,Math.min(5,tz));const hw=c.width/d/tz/2,hh=c.height/d/tz/2;tx=Math.max(hw,Math.min(M.width-hw,tx));ty=Math.max(hh,Math.min(M.height-hh,ty))};
+function frame(){clamp();const e=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tz-z)*100;
+ if(e>.05||dirty){x+=(tx-x)*.25;y+=(ty-y)*.25;z+=(tz-z)*.25;dirty=false;const k=z*(devicePixelRatio||1);
+  g.imageSmoothingEnabled=false;g.setTransform(k,0,0,k,Math.round(c.width/2-x*k),Math.round(c.height/2-y*k));g.drawImage(bg,0,0);
+  if(col){g.fillStyle='rgba(255,40,60,.45)';for(const[n,a,d]of M.objects){const q=A[n].solid;if(q){const[,,w,h]=A[n].rect;g.fillRect(a-w/2+q[0],d-h+q[1],q[2],q[3])}}}}
+ requestAnimationFrame(frame)}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,e)};
+c.onpointerup=c.onpointercancel=e=>P.delete(e.pointerId);
+c.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;if(P.size==1){tx-=(e.clientX-o.clientX)/z;ty-=(e.clientY-o.clientY)/z}else{const q=[...P].find(p=>p[0]!=e.pointerId)[1],l=a=>Math.hypot(a.clientX-q.clientX,a.clientY-q.clientY);tz*=l(e)/(l(o)||1)}P.set(e.pointerId,e)};
+c.onwheel=e=>{e.preventDefault();tz*=e.deltaY<0?1.15:.87};
+onkeydown=e=>{const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(v){tx+=v[0]*40;ty+=v[1]*40}};
+const $=id=>document.getElementById(id);
+$('i').onclick=()=>tz*=1.35;$('o').onclick=()=>tz/=1.35;$('h').onclick=()=>{tx=900;ty=720;tz=1.5};$('k').onclick=()=>{col=!col;$('k').textContent=col?'Hide areas':'Collision';dirty=true};
+img.onload=()=>{build();fit();frame()};img.src='data:image/png;base64,__ATLAS__';onresize=fit;
+</script></body></html>
