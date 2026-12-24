@@ -42,14 +42,24 @@
   }
 
   function drawGround() {
-    rect(0, 0, WORLD_WIDTH, WORLD_HEIGHT, palette.grass);
+    // Layered meadow tiles, grass flecks and tiny stones create a textured
+    // pixel-art floor while keeping every edge crisp.
+    rect(0, 0, WORLD_WIDTH, WORLD_HEIGHT, "#668e4e");
     for (let y = 0; y < WORLD_HEIGHT; y += TILE) {
       for (let x = 0; x < WORLD_WIDTH; x += TILE) {
-        const variation = ((x / TILE) * 7 + (y / TILE) * 11) % 5;
-        if (variation === 0) rect(x + 3, y + 5, 2, 2, palette.grassLight);
-        if (variation === 2) rect(x + 11, y + 10, 2, 2, palette.grassDark);
-        if (variation === 4) rect(x + 6, y + 13, 1, 2, "#91bd68");
+        const tile = ((x / TILE) * 13 + (y / TILE) * 7) % 6;
+        rect(x, y, TILE, TILE, tile < 2 ? "#79a95a" : tile < 4 ? "#75a454" : "#7eae5c");
+        rect(x + 3, y + 4, 2, 2, tile % 2 ? "#91bd68" : "#638f4a");
+        rect(x + 11, y + 10, 2, 3, "#5f8d49");
+        if (tile === 1) rect(x + 2, y + 12, 2, 2, "#d9c58a");
+        if (tile === 4) rect(x + 6, y + 13, 1, 2, "#a1c56e");
       }
+    }
+    for (let i = 0; i < 54; i += 1) {
+      const x = (i * 137 + 31) % WORLD_WIDTH;
+      const y = (i * 83 + 19) % WORLD_HEIGHT;
+      rect(x, y, 3, 1, "#5f8947");
+      rect(x + 2, y - 2, 1, 3, "#a0c66a");
     }
   }
 
@@ -81,26 +91,48 @@
 
   function drawTree(x, y, size = 1) {
     const s = size;
-    rect(x + 7 * s, y + 19 * s, 7 * s, 13 * s, "#755239");
-    rect(x + 2 * s, y + 8 * s, 18 * s, 15 * s, palette.treeDark);
-    rect(x + 5 * s, y + 2 * s, 17 * s, 16 * s, palette.tree);
-    rect(x + 9 * s, y, 11 * s, 12 * s, palette.treeLight);
-    rect(x + 7 * s, y + 7 * s, 4 * s, 4 * s, "#6d9850");
+    rect(x + 3 * s, y + 27 * s, 23 * s, 6 * s, "rgba(34, 54, 34, 0.24)");
+    rect(x + 10 * s, y + 18 * s, 8 * s, 15 * s, "#68482f");
+    rect(x + 12 * s, y + 19 * s, 3 * s, 11 * s, "#91613b");
+    rect(x + 2 * s, y + 10 * s, 22 * s, 15 * s, "#244b34");
+    rect(x + 5 * s, y + 5 * s, 20 * s, 17 * s, "#315f3e");
+    rect(x + 9 * s, y + 1 * s, 15 * s, 15 * s, "#3f7546");
+    rect(x + 4 * s, y + 12 * s, 8 * s, 7 * s, "#477f49");
+    rect(x + 13 * s, y + 6 * s, 8 * s, 6 * s, "#5a914d");
+    rect(x + 7 * s, y + 3 * s, 5 * s, 4 * s, "#78a95a");
+    rect(x + 19 * s, y + 15 * s, 4 * s, 4 * s, "#6a9d4d");
+    rect(x + 4 * s, y + 20 * s, 5 * s, 3 * s, "#284f37");
   }
 
   function drawHouse(x, y, scale = 1) {
     const s = scale;
-    rect(x + 3 * s, y + 27 * s, 57 * s, 7 * s, "rgba(42, 65, 39, 0.22)");
-    rect(x + 8 * s, y + 12 * s, 48 * s, 24 * s, palette.wallDark);
-    rect(x + 11 * s, y + 14 * s, 42 * s, 20 * s, palette.wall);
-    rect(x + 3 * s, y + 9 * s, 58 * s, 7 * s, palette.roof);
-    rect(x + 9 * s, y + 3 * s, 46 * s, 8 * s, palette.roofLight);
-    rect(x + 16 * s, y, 31 * s, 5 * s, palette.roof);
-    rect(x + 29 * s, y + 22 * s, 10 * s, 12 * s, "#684936");
-    rect(x + 14 * s, y + 19 * s, 8 * s, 7 * s, "#7ca6a0");
-    rect(x + 45 * s, y + 19 * s, 6 * s, 7 * s, "#7ca6a0");
-    rect(x + 17 * s, y + 19 * s, 2 * s, 7 * s, "#d7e0ae");
-    rect(x + 14 * s, y + 22 * s, 8 * s, 2 * s, "#d7e0ae");
+    rect(x + 1 * s, y + 30 * s, 62 * s, 8 * s, "rgba(39, 53, 34, 0.28)");
+    rect(x + 7 * s, y + 13 * s, 51 * s, 25 * s, "#8e704d");
+    rect(x + 10 * s, y + 15 * s, 45 * s, 21 * s, "#e0c995");
+    rect(x + 12 * s, y + 16 * s, 41 * s, 3 * s, "#f0ddb0");
+    rect(x + 7 * s, y + 12 * s, 52 * s, 5 * s, "#6f4938");
+    rect(x + 2 * s, y + 8 * s, 62 * s, 7 * s, "#704238");
+    rect(x + 7 * s, y + 4 * s, 52 * s, 7 * s, "#985542");
+    rect(x + 14 * s, y, 39 * s, 6 * s, "#b66a4e");
+    rect(x + 18 * s, y + 1 * s, 30 * s, 3 * s, "#ca8060");
+    for (let row = 0; row < 2; row += 1) {
+      for (let col = 0; col < 6; col += 1) {
+        rect(x + (9 + col * 8) * s, y + (5 + row * 4) * s, 5 * s, 2 * s, row ? "#81483c" : "#d18a67");
+      }
+    }
+    rect(x + 44 * s, y - 7 * s, 7 * s, 10 * s, "#8b5947");
+    rect(x + 43 * s, y - 8 * s, 9 * s, 2 * s, "#c18a69");
+    rect(x + 29 * s, y + 23 * s, 10 * s, 15 * s, "#553a2c");
+    rect(x + 31 * s, y + 25 * s, 6 * s, 13 * s, "#81563a");
+    rect(x + 34 * s, y + 29 * s, 1 * s, 1 * s, "#e5c77e");
+    rect(x + 13 * s, y + 20 * s, 9 * s, 8 * s, "#476f70");
+    rect(x + 44 * s, y + 20 * s, 9 * s, 8 * s, "#476f70");
+    rect(x + 16 * s, y + 20 * s, 2 * s, 8 * s, "#d8d7ad");
+    rect(x + 13 * s, y + 23 * s, 9 * s, 2 * s, "#d8d7ad");
+    rect(x + 47 * s, y + 20 * s, 2 * s, 8 * s, "#d8d7ad");
+    rect(x + 44 * s, y + 23 * s, 9 * s, 2 * s, "#d8d7ad");
+    rect(x + 8 * s, y + 16 * s, 2 * s, 21 * s, "#76513a");
+    rect(x + 54 * s, y + 16 * s, 2 * s, 21 * s, "#76513a");
   }
 
   function drawSign(x, y) {
