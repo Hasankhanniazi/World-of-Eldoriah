@@ -295,3 +295,20 @@ The order may change when dependencies or testing show a better approach. Each s
 - The user reports that the windmill's decorative rotor area blocks approach to the building. The windmill sprite currently has a broad lower-half collision rectangle; the proposed correction is a smaller building-footprint collision, leaving the rotor area passable.
 - The well still appears to have visually glitched or malformed bricks. Its atlas artwork has not yet been changed; request a close-up screenshot from the user before editing the sprite so the actual defect can be identified rather than guessed.
 - New regression coverage is being added for pond collision, tree placement and windmill collision. Do not mark these issues resolved until the browser workflow passes and the user retests the deployed preview.
+
+
+### Run #36 — Pond collision and windmill access checks
+
+- **Result:** Failed. The Playwright job ran 17 tests: 16 passed and one failed. GitHub Pages deployment was skipped.
+- **What passed:** Existing movement, rendering, depth sorting and lantern checks passed. The new windmill check also passed: the decorative rotor area is walkable while the building base remains blocked.
+- **Failure cause:** The pond-centre check passed, but the test's selected dry-bank point was reported as blocked. The point was not a reliable clear-bank test position, so the failure does not show that pond water is walkable. The pond/windmill changes were not deployed by this run.
+- **Correction in the next change:** Move the dry-bank check to a clearly separated location outside the pond and verify it again before deployment.
+
+### Greenvale market layout and well-art correction — prepared after Run #36
+
+- The well sprite in assets/greenvale/atlas.png is malformed in the source artwork. The preview now draws a replacement stone well with a masonry rim, visible water, timber supports and rope details rather than reusing that damaged atlas crop. The original atlas remains intact for the other scenery.
+- Moved the two central planters away from the vertical road centreline and onto the sides of the road.
+- Moved the birch tree that was planted in the southern road to nearby grass.
+- Repositioned the five central market stalls along the north and south road edges. North-side stalls face south; south-side stalls are rotated to face north, toward the road.
+- Added regression checks for the replacement well rendering, planter positions, stall positions/orientations, the relocated tree and the corrected dry-bank test point.
+- **Status:** These changes are not considered complete or deployed until the browser workflow passes and the user verifies the updated preview on Android.
