@@ -178,3 +178,13 @@ test("Greenvale renders a varied crisp pixel-art scene", async ({ page }) => {
   expect(visual.colours).toBeGreaterThan(18);
   expect(visual.smoothing).toBe(false);
 });
+
+
+test("static village scenery is cached instead of redrawn every frame", async ({ page }) => {
+  await page.goto("/?test=1");
+  const rendering = await page.evaluate(() =>
+    window.__ELDORIAH_TEST__.snapshot().rendering
+  );
+  expect(rendering.staticSceneCached).toBe(true);
+  expect(rendering.mode).toBe("cached-static-scene");
+});
