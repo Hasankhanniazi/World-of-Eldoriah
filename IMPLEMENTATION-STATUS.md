@@ -51,12 +51,12 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | HTML game page | Implemented and confirmed loading in Android browser |
 | Responsive page styling | Implemented; page layout visually checked on Android |
 | Canvas rendering / game loop | Implemented and confirmed rendering in Android browser |
-| Pixel-art scene | Placeholder meadow scene; not final game art |
+| Pixel-art scene | First Greenvale Village scene implemented with a village green, connected roads, six named buildings, well, market stalls, fenced gardens, crop field, flowers and surrounding trees; still early placeholder-quality art |
 | Player movement | Keyboard movement and tap-to-move implemented |
 | Tap-to-move | Confirmed working by user on Android; tapping another patch changes destination |
 | Collision | Tree, house, sign and world-boundary collision implemented; user confirmed visible tree/house collision behaviour |
 | Camera tracking | Follow camera centres the player where world boundaries allow; edge clamping and corrected tree collision were confirmed by user on Android |
-| World map / regions | Larger scrolling test meadow exists; designed regions and map progression not started |
+| World map / regions | First Greenvale Village map is implemented in the existing 960 × 540 scrolling world; connected wider regions and fog-of-war progression are not started |
 | NPCs / world simulation | Not started |
 | Adventurers Guild / party system | Not started |
 | Written dialogue / conversation system | Not started |
@@ -168,6 +168,15 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 
 **Run #18 investigation:** The Playwright job passed and the Pages artifact upload succeeded. The deploy action reported that another deployment from #16 was still in progress. Runs #19 and #20 subsequently deployed successfully, so the transient conflict cleared. No gameplay fix was required for #18. A workflow-level deployment concurrency guard has not yet been added; avoid rapid overlapping deployments where practical.
 
+### Run #21 — First Greenvale Village map
+
+- **Result:** Passed. All existing Playwright browser checks passed, then the GitHub Pages deployment succeeded.
+- **Commit:** `d3a085b478da3d8d75007d7a9304ca9bb2e5b115` — `Build the first Greenvale Village map`.
+- **Files changed:** `src/main.js`.
+- **What changed:** Replaced the disconnected meadow paths and scattered scene drawing with a connected village road network, central green, six data-defined buildings, a well, market awnings, fenced garden areas, a crop field, flowers and a wider tree layout. Building and tree collision rectangles are now generated from reusable scene data, while the established player, camera and mobile controls remain in place.
+- **What it fixed/accomplished:** First implementation of Greenvale Village in place of the old test-meadow presentation. It did not add NPCs, dialogue, quests, inventory or saving.
+- [Run #21 — Greenvale Village map; browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51629996859)
+
 ## 6. Proposed first playable milestone
 
 A small connected starting region with a village and nearby countryside/forest, one player character, approximately 5–10 NPCs, around five side quests, one caravan, one small bandit camp, one friendly dragon appearance and local saving.
@@ -180,9 +189,9 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Replace the placeholder test meadow with the first small, recognisable Greenvale Village map while preserving the proven movement, collision, camera and mobile controls.
-2. Establish reusable map data for terrain, paths, buildings, trees and collision rather than continuing to grow one-off scene drawing code.
-3. Add the first static NPCs, then written interaction/dialogue.
+1. Polish and manually test the first Greenvale Village map on Android; refine any visual or collision issues found.
+2. Add the first static NPCs with distinct locations and simple interaction prompts.
+3. Build written dialogue and the first conversation choices.
 4. Add a small number of meaningful points of interest and starter side quests.
 5. Add inventory foundations and item data structures.
 6. Add local save/load with three character slots, then export/import.
