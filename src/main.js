@@ -54,32 +54,29 @@
   }
 
   function drawPath() {
-    const sections = [
-      [184, 270, 112, 0],
-      [176, 226, 122, 28],
-      [194, 190, 102, 32],
-      [224, 158, 90, 28],
-      [250, 132, 86, 24],
-      [282, 104, 82, 26],
-      [310, 78, 78, 26],
-      [350, 65, 90, 26],
-      [420, 55, 90, 26],
-      [500, 48, 100, 26],
-      [580, 42, 100, 26],
-      [660, 35, 110, 26],
-      [730, 30, 100, 26],
-      [220, 270, 82, 28],
-      [205, 298, 28, 82],
-      [190, 370, 28, 90]
-    ];
-    for (const [x, y, w, h] of sections) {
-      rect(x, y, w, h, palette.pathDark);
-      rect(x + 3, y, w - 6, h, palette.path);
+    // A connected village road network: the north-south lane meets the
+    // broad village green, with short branches leading to homes and shops.
+    rect(0, 264, WORLD_WIDTH, 44, palette.pathDark);
+    rect(0, 267, WORLD_WIDTH, 38, palette.path);
+    rect(436, 0, 48, WORLD_HEIGHT, palette.pathDark);
+    rect(440, 0, 40, WORLD_HEIGHT, palette.path);
+    rect(340, 176, 210, 34, palette.pathDark);
+    rect(344, 179, 202, 28, palette.path);
+    rect(548, 286, 112, 34, palette.pathDark);
+    rect(552, 289, 104, 28, palette.path);
+    rect(250, 306, 34, 92, palette.pathDark);
+    rect(253, 306, 28, 88, palette.path);
+    rect(480, 90, 90, 30, palette.pathDark);
+    rect(480, 93, 86, 24, palette.path);
+    rect(480, 388, 120, 30, palette.pathDark);
+    rect(480, 391, 116, 24, palette.path);
+    // Pale stones make the main lane feel walked-in rather than tiled.
+    for (let x = 18; x < WORLD_WIDTH; x += 74) {
+      rect(x, 282 + ((x / 74) % 2) * 7, 9, 3, palette.pathLight);
     }
-    rect(202, 235, 10, 5, palette.pathLight);
-    rect(250, 194, 12, 4, palette.pathLight);
-    rect(278, 146, 9, 4, palette.pathLight);
-    rect(325, 91, 10, 4, palette.pathLight);
+    for (let y = 18; y < WORLD_HEIGHT; y += 76) {
+      rect(458 + ((y / 76) % 2) * 8, y, 3, 8, palette.pathLight);
+    }
   }
 
   function drawTree(x, y, size = 1) {
@@ -124,37 +121,51 @@
   const joystickKnob = document.getElementById("joystick-knob");
   const JOYSTICK_DEAD_ZONE = 0.14;
 
-  // These simple rectangles are the solid parts of houses, trees and the sign.
-  // They will be replaced by map-based collision data as the world grows.
+  // Village scenery is data-driven so new locations can reuse the same
+  // drawing and collision rules instead of adding unrelated coordinates.
+  const buildings = [
+    { id: "greenvale-inn", name: "Greenvale Inn", type: "inn", x: 520, y: 112, scale: 1.05 },
+    { id: "north-cottage", name: "Miller's Cottage", type: "home", x: 322, y: 112, scale: 0.92 },
+    { id: "east-home", name: "Village Home", type: "home", x: 690, y: 165, scale: 1 },
+    { id: "market-shop", name: "Greenvale Market", type: "shop", x: 610, y: 350, scale: 0.82 },
+    { id: "south-cottage", name: "Field Cottage", type: "home", x: 270, y: 360, scale: 0.86 },
+    { id: "farmhouse", name: "Greenvale Farm", type: "farm", x: 805, y: 72, scale: 1 }
+  ];
+
+  const trees = [
+    { x: 18, y: 24, scale: 1.15 }, { x: 55, y: 20, scale: 0.9 },
+    { x: 115, y: 28, scale: 1.1 }, { x: 425, y: 22, scale: 1.2 },
+    { x: 454, y: 76, scale: 0.9 }, { x: 28, y: 178, scale: 1.1 },
+    { x: 88, y: 220, scale: 0.8 }, { x: 420, y: 213, scale: 1.1 },
+    { x: 458, y: 177, scale: 0.9 }, { x: 342, y: 220, scale: 0.8 },
+    { x: 445, y: 275, scale: 1.15 }, { x: 495, y: 230, scale: 1 },
+    { x: 750, y: 255, scale: 1.2 }, { x: 870, y: 195, scale: 1.1 },
+    { x: 845, y: 415, scale: 1.2 }, { x: 375, y: 425, scale: 1.1 },
+    { x: 555, y: 470, scale: 1.2 }, { x: 710, y: 475, scale: 1.1 },
+    { x: 915, y: 330, scale: 1.15 }, { x: 155, y: 390, scale: 1.1 },
+    { x: 205, y: 65, scale: 1.0 }, { x: 760, y: 25, scale: 1.0 }
+  ];
+
   const obstacles = [
-    { x: 325, y: 43, w: 58, h: 36 },
-    { x: 395, y: 105, w: 46, h: 28 },
-    { x: 76, y: 119, w: 52, h: 31 },
-    { x: 20, y: 45, w: 21, h: 20 },
-    { x: 56, y: 38, w: 19, h: 18 },
-    { x: 117, y: 46, w: 22, h: 20 },
-    { x: 427, y: 48, w: 23, h: 22 },
-    { x: 455, y: 96, w: 18, h: 17 },
-    { x: 30, y: 198, w: 22, h: 20 },
-    { x: 90, y: 238, w: 17, h: 15 },
-    { x: 422, y: 233, w: 22, h: 20 },
-    { x: 459, y: 197, w: 18, h: 17 },
-    { x: 344, y: 238, w: 17, h: 15 },
-    { x: 293, y: 190, w: 22, h: 18 },
-    { x: 535, y: 112, w: 58, h: 36 },
-    { x: 690, y: 165, w: 58, h: 36 },
-    { x: 805, y: 72, w: 58, h: 36 },
-    { x: 610, y: 365, w: 46, h: 28 },
-    { x: 450, y: 300, w: 22, h: 20 },
-    { x: 500, y: 255, w: 22, h: 20 },
-    { x: 755, y: 280, w: 22, h: 20 },
-    { x: 875, y: 220, w: 22, h: 20 },
-    { x: 850, y: 440, w: 22, h: 20 },
-    { x: 380, y: 450, w: 22, h: 20 },
-    // Collision areas for the three newest trees added to the larger meadow.
+    ...buildings.map(building => ({
+      x: building.x + 3 * building.scale,
+      y: building.y + 12 * building.scale,
+      w: 57 * building.scale,
+      h: 24 * building.scale
+    })),
+    ...trees.map(tree => ({
+      x: tree.x + 2 * tree.scale,
+      y: tree.y + 8 * tree.scale,
+      w: 20 * tree.scale,
+      h: 15 * tree.scale
+    })),
+    // Slightly generous trunk/canopy collision for the large southern tree.
     { x: 557, y: 494, w: 24, h: 24 },
     { x: 712, y: 497, w: 22, h: 22 },
-    { x: 917, y: 351, w: 24, h: 23 }
+    { x: 917, y: 351, w: 24, h: 23 },
+    // A few natural barriers frame the village outskirts.
+    { x: 8, y: 470, w: 130, h: 18 },
+    { x: 820, y: 505, w: 120, h: 18 }
   ];
 
   function playerBox(x = player.x, y = player.y) {
@@ -258,6 +269,63 @@
     camera.y = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, targetY));
   }
 
+  function drawWell(x, y) {
+    rect(x - 13, y + 8, 28, 7, "#6d6c58");
+    rect(x - 10, y, 22, 14, "#a9a18a");
+    rect(x - 7, y + 3, 16, 8, "#6b9b9a");
+    rect(x - 15, y - 3, 32, 4, "#806044");
+    rect(x - 12, y - 7, 3, 16, "#806044");
+    rect(x + 11, y - 7, 3, 16, "#806044");
+    rect(x - 13, y - 8, 28, 3, "#a77b4d");
+  }
+
+  function drawFence(x, y, length, vertical = false) {
+    if (vertical) {
+      rect(x, y, 4, length, "#8c6843");
+      for (let offset = 0; offset < length; offset += 22) {
+        rect(x - 2, y + offset, 8, 4, "#bd9660");
+      }
+    } else {
+      rect(x, y, length, 4, "#8c6843");
+      for (let offset = 0; offset < length; offset += 22) {
+        rect(x + offset, y - 2, 4, 8, "#bd9660");
+      }
+    }
+  }
+
+  function drawField(x, y) {
+    rect(x, y, 104, 66, "#9b9a55");
+    rect(x + 3, y + 3, 98, 60, "#b3a85e");
+    for (let row = 0; row < 5; row += 1) {
+      for (let col = 0; col < 7; col += 1) {
+        const px = x + 10 + col * 13;
+        const py = y + 9 + row * 11;
+        rect(px, py, 3, 6, "#557c43");
+        rect(px + 1, py - 2, 2, 3, "#d2c66f");
+      }
+    }
+    drawFence(x - 5, y - 5, 114);
+    drawFence(x - 5, y - 5, 76, true);
+    drawFence(x + 105, y - 5, 76, true);
+  }
+
+  function drawBuilding(building) {
+    drawHouse(building.x, building.y, building.scale);
+    if (building.type === "inn") {
+      rect(building.x + 20, building.y + 17, 24, 7, "#4f4935");
+      rect(building.x + 22, building.y + 18, 20, 4, "#e6d39a");
+      rect(building.x + 29, building.y + 19, 6, 2, "#76513a");
+      rect(building.x + 25, building.y - 7, 14, 7, "#7d4c3d");
+      rect(building.x + 27, building.y - 5, 10, 3, "#e5d59c");
+    } else if (building.type === "shop") {
+      rect(building.x + 16, building.y + 7, 31, 5, "#d6b86f");
+      rect(building.x + 19, building.y + 8, 25, 3, "#f0dca0");
+    } else if (building.type === "farm") {
+      rect(building.x + 45, building.y + 14, 7, 9, "#a7c3a0");
+      rect(building.x + 47, building.y + 15, 3, 7, "#e8e1b4");
+    }
+  }
+
   function drawScene() {
     context.imageSmoothingEnabled = false;
     context.save();
@@ -265,47 +333,44 @@
     drawGround();
     drawPath();
 
-    const flowers = [
-      [42, 58, "#f2e4b4"], [88, 198, "#e8c6d2"], [135, 90, "#f2e4b4"],
-      [385, 190, "#e8c6d2"], [427, 65, "#f2e4b4"], [365, 235, "#e8c6d2"],
-      [72, 245, "#f2e4b4"], [154, 151, "#e8c6d2"]
-    ];
-    for (const [x, y, color] of flowers) {
-      rect(x, y, 3, 3, color);
+    // A village green softens the road crossing and gives the settlement a heart.
+    rect(372, 218, 190, 116, "#79a85a");
+    rect(378, 224, 178, 104, "#82b565");
+    for (let i = 0; i < 16; i += 1) {
+      const x = 386 + (i * 37) % 165;
+      const y = 231 + (i * 19) % 88;
+      rect(x, y, 3, 3, i % 2 ? "#e8c6d2" : "#f2e4b4");
       rect(x + 1, y + 3, 1, 3, "#477b49");
     }
 
-    drawHouse(322, 43, 1);
-    drawHouse(393, 105, 0.78);
-    drawHouse(73, 119, 0.9);
+    // Small garden patches and farm plots add life beyond the main square.
+    drawField(760, 365);
+    drawFence(288, 90, 82);
+    drawFence(288, 90, 62, true);
+    drawFence(370, 90, 62, true);
 
-    drawTree(18, 24, 1.15);
-    drawTree(55, 20, 0.9);
-    drawTree(115, 28, 1.1);
-    drawTree(425, 22, 1.2);
-    drawTree(454, 76, 0.9);
-    drawTree(28, 178, 1.1);
-    drawTree(88, 220, 0.8);
-    drawTree(420, 213, 1.1);
-    drawTree(458, 177, 0.9);
-    drawTree(342, 220, 0.8);
+    drawWell(476, 270);
+    drawBuilding(buildings[0]);
+    drawBuilding(buildings[1]);
+    drawBuilding(buildings[2]);
+    drawBuilding(buildings[3]);
+    drawBuilding(buildings[4]);
+    drawBuilding(buildings[5]);
 
-    // Additional landmarks make the test meadow large enough to explore.
-    drawHouse(532, 112, 1);
-    drawHouse(687, 165, 1);
-    drawHouse(802, 72, 1);
-    drawHouse(608, 365, 0.78);
-    drawTree(445, 275, 1.15);
-    drawTree(495, 230, 1);
-    drawTree(750, 255, 1.2);
-    drawTree(870, 195, 1.1);
-    drawTree(845, 415, 1.2);
-    drawTree(375, 425, 1.1);
-    drawTree(555, 470, 1.2);
-    drawTree(710, 475, 1.1);
-    drawTree(915, 330, 1.15);
+    // Market awnings beside the shop.
+    rect(584, 315, 34, 18, "#8c5547");
+    rect(587, 318, 28, 7, "#d8b76e");
+    rect(590, 325, 4, 8, "#755239");
+    rect(607, 325, 4, 8, "#755239");
+    rect(630, 315, 34, 18, "#477b70");
+    rect(633, 318, 28, 7, "#d8d19a");
+    rect(636, 325, 4, 8, "#755239");
+    rect(653, 325, 4, 8, "#755239");
 
-    drawSign(293, 177);
+    for (const tree of trees) drawTree(tree.x, tree.y, tree.scale);
+
+    // A sign marks the road into the settlement.
+    drawSign(293, 245);
     drawDestination();
     drawPlayer();
     context.restore();
@@ -455,6 +520,7 @@
           camera: { x: camera.x, y: camera.y },
           world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
           viewport: { width: WIDTH, height: HEIGHT },
+          map: { name: "Greenvale Village", buildings: buildings.map(item => item.name), treeCount: trees.length },
           joystick: { active: joystick.active, x: joystick.x, y: joystick.y }
         })
       })
