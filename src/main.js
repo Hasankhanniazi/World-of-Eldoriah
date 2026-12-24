@@ -4,7 +4,7 @@
   const canvas = document.getElementById("game-canvas");
   if (!canvas) return;
 
-  const context = canvas.getContext("2d", { alpha: false });
+  let context = canvas.getContext("2d", { alpha: false });
   if (!context) {
     canvas.insertAdjacentHTML("afterend", "<p role=\"alert\">Your browser could not start the game canvas.</p>");
     return;
@@ -386,10 +386,10 @@
     }
   }
 
-  function drawScene() {
+  function drawWorld() {
+    // This is static scenery. It is rendered once into an offscreen canvas,
+    // rather than rebuilding thousands of grass and fixture rectangles every frame.
     context.imageSmoothingEnabled = false;
-    context.save();
-    context.translate(-Math.round(camera.x), -Math.round(camera.y));
     drawGround();
     drawPath();
 
@@ -403,19 +403,12 @@
       rect(x + 1, y + 3, 1, 3, "#477b49");
     }
 
-    // Small garden patches and farm plots add life beyond the main square.
     drawField(760, 365);
     drawFence(288, 90, 82);
     drawFence(288, 90, 62, true);
     drawFence(370, 90, 62, true);
-
     drawWell(476, 270);
-    drawBuilding(buildings[0]);
-    drawBuilding(buildings[1]);
-    drawBuilding(buildings[2]);
-    drawBuilding(buildings[3]);
-    drawBuilding(buildings[4]);
-    drawBuilding(buildings[5]);
+    for (const building of buildings) drawBuilding(building);
 
     // Market awnings beside the shop.
     rect(584, 315, 34, 18, "#8c5547");
@@ -428,9 +421,24 @@
     rect(653, 325, 4, 8, "#755239");
 
     for (const tree of trees) drawTree(tree.x, tree.y, tree.scale);
-
-    // A sign marks the road into the settlement.
     drawSign(293, 245);
+  }
+
+  const sceneCanvas = document.createElement("canvas");
+  sceneCanvas.width = WORLD_WIDTH;
+  sceneCanvas.height = WORLD_HEIGHT;
+  const screenContext = context;
+  context = sceneCanvas.getContext("2d", { alpha: false });
+  drawWorld();
+  context = screenContext;
+  context.imageSmoothingEnabled = false;
+
+  function drawScene() {
+    context.imageSmoothingEnabled = false;
+    context.clearRect(0, 0, WIDTH, HEIGHT);
+    context.drawImage(sceneCanvas, -Math.round(camera.x), -Math.round(camera.y));
+    context.save();
+    context.translate(-Math.round(camera.x), -Math.round(camera.y));
     drawDestination();
     drawPlayer();
     context.restore();
@@ -581,6 +589,7 @@
           world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
           viewport: { width: WIDTH, height: HEIGHT },
           map: { name: "Greenvale Village", buildings: buildings.map(item => item.name), treeCount: trees.length },
+          rendering: { staticSceneCached: Boolean(sceneCanvas), mode: "cached-static-scene" },
           joystick: { active: joystick.active, x: joystick.x, y: joystick.y }
         })
       })
