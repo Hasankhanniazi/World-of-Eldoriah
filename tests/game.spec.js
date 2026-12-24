@@ -188,3 +188,39 @@ test("static village scenery is cached instead of redrawn every frame", async ({
   expect(rendering.staticSceneCached).toBe(true);
   expect(rendering.mode).toBe("cached-static-scene");
 });
+
+test("Claude Greenvale preview loads the full village map and cached artwork", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect(page.locator("#game-canvas")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const snapshot = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot());
+  expect(snapshot.world).toEqual({ width: 1800, height: 1400 });
+  expect(snapshot.objectCount).toBe(1366);
+  expect(snapshot.solidCount).toBeGreaterThan(100);
+  expect(snapshot.cached).toBe(true);
+  expect(pageErrors).toEqual([]);
+});
+
+test("Claude Greenvale preview supports keyboard movement and mobile joystick release", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const before = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x);
+  await page.keyboard.down("ArrowRight");
+  await page.waitForTimeout(350);
+  await page.keyboard.up("ArrowRight");
+  await expect.poll(() => page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().player.x)).toBeGreaterThan(before + 5);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const joystick = page.locator("#virtual-joystick");
+  await expect(joystick).toBeVisible();
+  const bounds = await joystick.boundingBox();
+  const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + bounds.width * 0.25, y, { steps: 4 });
+  await expect.poll(() => page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().joystick.active)).toBe(true);
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().joystick.active)).toBe(false);
+});

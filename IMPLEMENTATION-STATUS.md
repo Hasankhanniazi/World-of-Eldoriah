@@ -259,3 +259,9 @@ The order may change when dependencies or testing show a better approach. Each s
 - **Commit:** `19f1d2a7e1857ddd7955d52d3926cbcb544ac7ce` — `Give Greenvale richer handcrafted pixel-art scenery`.
 - **Workflow result:** Not yet confirmed at the time of this documentation update. Do not treat the new art pass as deployed until its browser tests and Pages deployment are verified.
 - **Acceptance status:** This is an initial improvement, not the finished reference-quality art. The user must review the deployed result on Android before the art direction is accepted. Keep performance caching and existing collision/gameplay behaviour intact.
+
+### Run #32 — Test the separate Claude Greenvale preview
+
+- **Result:** Passed. The integration-branch Playwright workflow completed successfully; deployment was intentionally skipped because the preview was not yet part of the live Pages site.
+- **What was verified:** The 1,800 × 1,400 map and all 1,366 scenery objects load; the atlas and cached scene are available; keyboard movement and mobile joystick release work; no browser page errors were reported.
+- **Next step:** Publish the preview as a separate page while keeping the existing home-page game unchanged. The preview still requires the user's visual and hands-on Android review before any decision to replace the main village.
