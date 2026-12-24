@@ -64,10 +64,10 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Combat / magic | Not started |
 | Inventory / equipment | Not started |
 | Economy / crafting / property | Not started |
-| Mobile controls | Tap-to-move works; virtual joystick implemented and covered by an automated movement/release test; real-device Android testing is pending |
+| Mobile controls | Tap-to-move and virtual joystick implemented; joystick movement, diagonal input, release, centring and safe travel are covered by browser tests; user confirmed joystick behaviour on Android |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| Automated browser tests | Five Playwright checks pass: page/canvas load without page errors; keyboard movement and camera following; pointer input; collision checks for trees, houses and world boundaries; virtual joystick movement and release |
+| Automated browser tests | Eight Playwright checks pass: page/canvas load; keyboard movement and camera; pointer input; collision and world boundaries; joystick movement/release; responsive portrait/landscape layout; joystick centring and safe travel; optional fullscreen availability |
 | GitHub Pages deployment | Live deployment is enabled and the combined workflow has successfully deployed after passing browser tests |
 
 ## 5. Browser test and deployment audit
@@ -103,6 +103,8 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 
 - The user confirmed the live site loads and the prototype is visible in an Android browser.
 - The user tested tap-to-move, changing destinations, collision against trees and houses, camera following/centering and camera boundary behaviour on Android.
+- The user confirmed on Android that the joystick thumb rests in the centre, reaches its safe boundary and returns to centre on release; joystick movement works in all directions and diagonally, stops on release, and can be alternated with tap-to-move.
+- The user confirmed the optional fullscreen control expands the game in portrait and landscape and exits normally.
 - The Playwright checks in runs #1–#6 are automated GitHub Actions tests. The Android checks are separate manual tests of the live game; do not describe the user as having manually run each Playwright workflow.
 - Keyboard movement is covered by automated browser tests; a separate physical-keyboard user test has not been recorded.
 - No save/load behaviour has been implemented or tested.
@@ -135,11 +137,36 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 
 ### Virtual joystick test coverage and manual verification
 
-- The automated joystick test uses a mobile-sized browser viewport, confirms the control is visible, holds it toward the right, checks that the player moves, then releases it and checks that the joystick becomes inactive.
-- This is an automated pointer simulation in Chromium, not yet a physical Android touch test.
-- The user has not yet reported a manual test of the newly deployed joystick on their phone.
-- Tap-to-move and the existing keyboard/collision/camera tests remain in place.
+- The automated joystick tests use mobile-sized Chromium viewports and pointer simulation. They check movement/release, resting alignment, travel within the safe boundary and return to centre.
+- Automated browser checks are not a substitute for physical touch testing. The user separately confirmed the joystick behaviour on an Android phone.
+- The user confirmed that tap-to-move and joystick controls can be alternated, and that the joystick does not accidentally trigger a destination tap elsewhere.
+- The user confirmed portrait/landscape rotation and the optional fullscreen control on Android. The fullscreen button expands the game in both orientations and exits normally.
+- The latest automated suite contains eight Playwright tests. It checks fullscreen control availability and that fullscreen is not forced on page load; actual fullscreen interaction was manually verified on Android.
 - No save/load behaviour has been implemented or tested.
+
+### Runs #13–#20 — Workflow audit and mobile experience completion
+
+| Run | Commit change | Browser tests | Deployment | What it accomplished |
+|---|---|---|---|---|
+| #13 | Added documentation-only path exclusions so docs-only commits do not trigger unnecessary deployments. | Passed | Passed | Verified the combined workflow after the path-filter change; no gameplay change. |
+| #14 | Refined the portrait/landscape hint and compact landscape layout; added an orientation responsiveness test. | Passed (6 tests) | Failed | Browser tests passed and the Pages package uploaded, but deployment failed because the deploy action encountered artifact lookup/metadata problems; retrying created duplicate `github-pages` artifacts. This was a deployment-stage problem, not a layout/test failure. |
+| #15 | Added `actions: read` to the deployment job permissions. | Passed | Passed | Fixed the deployment job's ability to read workflow artifacts; verified by successful deployment. |
+| #16 | Added the optional fullscreen control and moved the scene heading into the game frame. | Passed | Passed | Added the fullscreen entry point and improved in-game overlay placement. |
+| #17 | Corrected the joystick knob's resting alignment and added fullscreen layout styling. | Passed | Passed | Fixed the off-centre joystick thumb and established fullscreen game-shell styling. |
+| #18 | Improved joystick travel calculation and implemented the optional Fullscreen toggle using the browser Fullscreen API. | Passed | Failed | Browser tests and Pages package upload passed. Deployment was rejected because the earlier #16 deployment was still in progress. This was a concurrent-deployment conflict, not a game-code or browser-test failure. |
+| #19 | Added tests for joystick centring, full safe-boundary travel, return-to-centre and optional fullscreen availability. | Passed (8 tests) | Passed | Added regression coverage for joystick alignment/travel and verified deployment. |
+| #20 | Changed fullscreen game-shell layout to use available height with a grid row that can expand. | Passed (8 tests) | Passed | Improved the fullscreen layout so the game frame can use the available screen height. |
+
+- [Run #13 — workflow path-filter audit](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51421506557)
+- [Run #14 — responsive orientation layout; deployment issue](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51421633544)
+- [Run #15 — Pages artifact read permission fix](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51422494702)
+- [Run #16 — fullscreen control and overlay](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51427707679)
+- [Run #17 — joystick centring and fullscreen styling](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51427713543)
+- [Run #18 — joystick travel/fullscreen implementation; concurrent deployment conflict](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51427720697)
+- [Run #19 — joystick boundary and fullscreen regression tests](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51427727293)
+- [Run #20 — fullscreen area expansion](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51427793012)
+
+**Run #18 investigation:** The Playwright job passed and the Pages artifact upload succeeded. The deploy action reported that another deployment from #16 was still in progress. Runs #19 and #20 subsequently deployed successfully, so the transient conflict cleared. No gameplay fix was required for #18. A workflow-level deployment concurrency guard has not yet been added; avoid rapid overlapping deployments where practical.
 
 ## 6. Proposed first playable milestone
 
@@ -153,12 +180,12 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Add and test a mobile virtual joystick while preserving tap-to-move.
-2. Refine touch controls and layout for landscape and portrait screens.
-3. Turn the test scene into the first small Greenvale map.
-4. Add basic NPCs and written interactions.
+1. Replace the placeholder test meadow with the first small, recognisable Greenvale Village map while preserving the proven movement, collision, camera and mobile controls.
+2. Establish reusable map data for terrain, paths, buildings, trees and collision rather than continuing to grow one-off scene drawing code.
+3. Add the first static NPCs, then written interaction/dialogue.
+4. Add a small number of meaningful points of interest and starter side quests.
 5. Add inventory foundations and item data structures.
 6. Add local save/load with three character slots, then export/import.
-7. Expand carefully with quests, caravans, crafting and other systems.
+7. Expand carefully with NPC routines, caravans, guild systems, crafting and other features.
 
 The order may change when dependencies or testing show a better approach. Each stage must be tested and recorded before moving on.
