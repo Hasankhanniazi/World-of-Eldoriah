@@ -67,7 +67,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Mobile controls | Tap-to-move and virtual joystick implemented; joystick movement, diagonal input, release, centring and safe travel are covered by browser tests; user confirmed joystick behaviour on Android |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| Automated browser tests | Eight Playwright checks pass: page/canvas load; keyboard movement and camera; pointer input; collision and world boundaries; joystick movement/release; responsive portrait/landscape layout; joystick centring and safe travel; optional fullscreen availability |
+| Automated browser tests | Nine Playwright checks pass: page/canvas load; keyboard movement and camera; pointer input; collision and world boundaries; joystick movement/release; responsive portrait/landscape layout; joystick centring and safe travel; optional fullscreen availability; Greenvale map landmarks and clear village-green movement |
 | GitHub Pages deployment | Live deployment is enabled and the combined workflow has successfully deployed after passing browser tests |
 
 ## 5. Browser test and deployment audit
@@ -176,6 +176,15 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - **What changed:** Replaced the disconnected meadow paths and scattered scene drawing with a connected village road network, central green, six data-defined buildings, a well, market awnings, fenced garden areas, a crop field, flowers and a wider tree layout. Building and tree collision rectangles are now generated from reusable scene data, while the established player, camera and mobile controls remain in place.
 - **What it fixed/accomplished:** First implementation of Greenvale Village in place of the old test-meadow presentation. It did not add NPCs, dialogue, quests, inventory or saving.
 - [Run #21 — Greenvale Village map; browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51629996859)
+
+### Run #22 — Name the village and add a map regression test
+
+- **Result:** Passed. All nine Playwright browser checks passed, then the GitHub Pages deployment succeeded.
+- **Commit:** `3b6f9bcc0ae73c502f530167af3ddc2d05a5d6bd` — `Label Greenvale Village and test its map landmarks`.
+- **Files changed:** `index.html`, `tests/game.spec.js`.
+- **What changed:** Renamed the scene heading and canvas description from the placeholder meadow to Greenvale Village. Added a ninth Playwright test that checks the map name, six named buildings, at least twenty trees, and that the village green remains clear for movement.
+- **What it fixed/accomplished:** Added regression coverage for the first village map and confirmed its named landmarks are present without blocking the central green. No NPC or dialogue functionality was added.
+- [Run #22 — Greenvale map landmark test; browser checks and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51630194429)
 
 ## 6. Proposed first playable milestone
 
