@@ -162,3 +162,19 @@ test("Greenvale Village map exposes its named landmarks and reusable scenery dat
   expect(solidWell).toBe(false);
   expect(solidMarketStall).toBe(false);
 });
+
+
+test("Greenvale renders a varied crisp pixel-art scene", async ({ page }) => {
+  await page.goto("/");
+  const visual = await page.locator("#game-canvas").evaluate(canvas => {
+    const context = canvas.getContext("2d");
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const colours = new Set();
+    for (let i = 0; i < pixels.length; i += 4 * 29) {
+      colours.add((pixels[i] << 16) | (pixels[i + 1] << 8) | pixels[i + 2]);
+    }
+    return { colours: colours.size, smoothing: context.imageSmoothingEnabled };
+  });
+  expect(visual.colours).toBeGreaterThan(18);
+  expect(visual.smoothing).toBe(false);
+});
