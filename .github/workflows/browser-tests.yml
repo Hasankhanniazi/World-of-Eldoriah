@@ -61,7 +61,7 @@ jobs:
           cp -R src dist/src
           cp greenvale-preview.html greenvale-preview.css dist/
           mkdir -p dist/assets/greenvale
-          cp assets/greenvale/map.json assets/greenvale/atlas.json assets/greenvale/atlas.png dist/assets/greenvale/
+          cp assets/greenvale/map.json assets/greenvale/atlas.json assets/greenvale/atlas.png assets/greenvale/well.png dist/assets/greenvale/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
