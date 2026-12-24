@@ -159,7 +159,18 @@
       w: 20 * tree.scale,
       h: 15 * tree.scale
     })),
-    // Slightly generous trunk/canopy collision for the large southern tree.
+    // The well, market counters and fence rails are solid scenery too.
+    { x: 463, y: 263, w: 30, h: 22 },
+    { x: 584, y: 315, w: 34, h: 18 },
+    { x: 630, y: 315, w: 34, h: 18 },
+    { x: 755, y: 360, w: 114, h: 4 },
+    { x: 755, y: 360, w: 4, h: 76 },
+    { x: 860, y: 360, w: 4, h: 76 },
+    { x: 755, y: 432, w: 114, h: 4 },
+    { x: 283, y: 85, w: 82, h: 4 },
+    { x: 283, y: 85, w: 4, h: 62 },
+    { x: 365, y: 85, w: 4, h: 62 },
+    // Slightly generous trunk/canopy collision for large southern trees.
     { x: 557, y: 494, w: 24, h: 24 },
     { x: 712, y: 497, w: 22, h: 22 },
     { x: 917, y: 351, w: 24, h: 23 },

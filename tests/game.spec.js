@@ -150,7 +150,15 @@ test("Greenvale Village map exposes its named landmarks and reusable scenery dat
   expect(map.treeCount).toBeGreaterThanOrEqual(20);
 
   const clearVillageGreen = await page.evaluate(() =>
+    window.__ELDORIAH_TEST__.canMoveTo(400, 250)
+  );
+  const solidWell = await page.evaluate(() =>
     window.__ELDORIAH_TEST__.canMoveTo(470, 250)
   );
+  const solidMarketStall = await page.evaluate(() =>
+    window.__ELDORIAH_TEST__.canMoveTo(581, 310)
+  );
   expect(clearVillageGreen).toBe(true);
+  expect(solidWell).toBe(false);
+  expect(solidMarketStall).toBe(false);
 });
