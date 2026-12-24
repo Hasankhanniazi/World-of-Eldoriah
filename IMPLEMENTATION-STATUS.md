@@ -51,7 +51,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | HTML game page | Implemented and confirmed loading in Android browser |
 | Responsive page styling | Implemented; page layout visually checked on Android |
 | Canvas rendering / game loop | Implemented and confirmed rendering in Android browser |
-| Pixel-art scene | First Greenvale Village scene implemented with a village green, connected roads, six named buildings, well, market stalls, fenced gardens, crop field, flowers and surrounding trees; still early placeholder-quality art |
+| Pixel-art scene | Greenvale Village now has layered meadow tiles, textured paths, detailed trees and buildings, a more detailed well and fences, crop rows, and a subtle framed presentation; visual polish is ongoing and awaits the user's latest Android review |
 | Player movement | Keyboard movement and tap-to-move implemented |
 | Tap-to-move | Confirmed working by user on Android; tapping another patch changes destination |
 | Collision | Buildings, trees, sign, well, market stalls, fenced garden borders and world boundaries have collision; user previously confirmed tree/house collision on Android; new village fixtures await physical Android testing |
@@ -67,7 +67,7 @@ The following areas have design decisions recorded in `GAME-DESIGN.md`:
 | Mobile controls | Tap-to-move and virtual joystick implemented; joystick movement, diagonal input, release, centring and safe travel are covered by browser tests; user confirmed joystick behaviour on Android |
 | IndexedDB save system | Not started |
 | Save export/import | Not started |
-| Automated browser tests | Nine Playwright checks pass: page/canvas load; keyboard movement and camera; pointer input; collision and world boundaries; joystick movement/release; responsive portrait/landscape layout; joystick centring and safe travel; optional fullscreen availability; Greenvale map landmarks and clear village-green movement |
+| Automated browser tests | Ten Playwright checks pass: page/canvas load; keyboard movement and camera; pointer input; collision and world boundaries; joystick movement/release; responsive portrait/landscape layout; joystick centring and safe travel; optional fullscreen availability; Greenvale map landmarks and clear village-green movement; varied crisp pixel-art rendering |
 | GitHub Pages deployment | Live deployment is enabled and the combined workflow has successfully deployed after passing browser tests |
 
 ## 5. Browser test and deployment audit
@@ -142,7 +142,7 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - Automated browser checks are not a substitute for physical touch testing. The user separately confirmed the joystick behaviour on an Android phone.
 - The user confirmed that tap-to-move and joystick controls can be alternated, and that the joystick does not accidentally trigger a destination tap elsewhere.
 - The user confirmed portrait/landscape rotation and the optional fullscreen control on Android. The fullscreen button expands the game in both orientations and exits normally.
-- The latest automated suite contains eight Playwright tests. It checks fullscreen control availability and that fullscreen is not forced on page load; actual fullscreen interaction was manually verified on Android.
+- The latest automated suite contains ten Playwright tests. It checks fullscreen control availability and that fullscreen is not forced on page load; actual fullscreen interaction was manually verified on Android.
 - No save/load behaviour has been implemented or tested.
 
 ### Runs #13–#20 — Workflow audit and mobile experience completion
@@ -196,6 +196,30 @@ The following records describe the actual GitHub Actions runs. A passing workflo
 - **What it fixed/accomplished:** Prevents the player from walking through key village fixtures and fence rails. All nine automated browser tests passed and the updated site deployed.
 - [Run #23 — village fixture/fence collision; browser tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51630534549)
 
+### Runs #24–#28 — Greenvale pixel-art visual polish
+
+| Run | Commit change | Browser tests | Deployment | What it accomplished |
+|---|---|---|---|---|
+| #24 | Reworked the meadow, tree and building drawing in `src/main.js`: layered grass tiles, varied grass flecks, tree shadows and leaf clusters, roof tiles, chimneys, timber details, windows and doors. | Passed (9 tests) | Passed | First visual-polish pass replaced several flat placeholder shapes with more detailed pixel-art scenery. |
+| #25 | Improved the village roads and fixtures in `src/main.js`: warmer packed-earth lanes with wheel ruts and cobbles, a more detailed stone well, and better fence posts/rails and crop rows. | Passed (9 tests) | Passed | Added visual detail to the paths, well, fences and field while retaining existing collision geometry. |
+| #26 | Refined `styles.css` with a subtle carved-wood style frame, warmer trim, canvas edge and improved scene-heading depth. | Passed (9 tests) | Passed | Improved the presentation around the game canvas without changing game controls. |
+| #27 | Added a tenth Playwright check to confirm the canvas renders a varied palette with pixel smoothing disabled. | Passed (10 tests) | **Failed** | The new visual regression test passed. Pages upload succeeded, but the deploy action reported zero `github-pages` artifacts despite a successful upload (artifact ID `17787945449`). This is the same GitHub artifact-metadata lookup issue seen in earlier runs, not a browser-test or game-code failure. |
+| #28 | Updated the visible build label from Prototype 0.4 to Prototype 0.5. | Passed (10 tests) | Passed | A fresh workflow run successfully deployed the latest visual-polish code and the ten-test suite. This superseded the deployment-stage failure in #27. |
+
+- [Run #24 — meadow, trees and buildings visual polish](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51632485967)
+- [Run #25 — roads, well, fences and crop rows](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51632666019)
+- [Run #26 — game-frame visual presentation](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51632921501)
+- [Run #27 — pixel-art rendering regression test; Pages artifact lookup failed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51633107587)
+- [Run #28 — Prototype 0.5 label; tests and deployment passed](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51633283551)
+
+**Run #27 investigation:** The Playwright browser-check job passed, including the new tenth test. The Pages artifact upload step also passed and finalized `github-pages` artifact ID `17787945449`; the deploy action then reported “Found 0 artifact(s)” and failed to retrieve its metadata. A fresh push in #28 passed both browser tests and deployment. No code rollback or weakening of tests was needed.
+
+### Current visual verification status
+
+- The user physically confirmed the Greenvale map's central green, well, stalls, fences, trees, buildings, joystick, tap-to-move and fullscreen in the prior map build.
+- Runs #24–#28 improve the artwork and presentation; these latest visual changes have passed automated browser tests and are deployed.
+- The user has not yet physically reviewed the latest visual-polish build on Android. Ask for feedback on the grass, paths, trees, buildings, well and overall visual consistency before treating the art pass as accepted.
+
 ## 6. Proposed first playable milestone
 
 A small connected starting region with a village and nearby countryside/forest, one player character, approximately 5–10 NPCs, around five side quests, one caravan, one small bandit camp, one friendly dragon appearance and local saving.
@@ -208,7 +232,7 @@ See the **Open decisions** section in `GAME-DESIGN.md`. Do not silently treat un
 
 ## 8. Next development sequence (proposed)
 
-1. Polish and manually test the first Greenvale Village map on Android; refine any visual or collision issues found.
+1. Manually review the new Greenvale pixel-art visual polish on Android; refine any visual or collision issues found.
 2. Add the first static NPCs with distinct locations and simple interaction prompts.
 3. Build written dialogue and the first conversation choices.
 4. Add a small number of meaningful points of interest and starter side quests.
