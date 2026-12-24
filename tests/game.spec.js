@@ -299,11 +299,11 @@ test("Greenvale central market stalls line the road edges and face the road", as
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
   const stalls = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.marketLayout());
   expect(stalls).toEqual([
-    ["stall_fruit", 650, 690, 0],
-    ["stall_veg", 800, 690, 0],
-    ["stall_bread", 950, 690, 0],
-    ["stall_flower", 1100, 690, 0],
-    ["stall_cloth", 1250, 690, 0]
+    ["stall_fruit", 530, 690, 0],
+    ["stall_veg", 760, 690, 0],
+    ["stall_bread", 1020, 690, 0],
+    ["stall_flower", 1120, 690, 0],
+    ["stall_cloth", 1400, 650, 0]
   ]);
 });
 
@@ -311,7 +311,10 @@ test("Greenvale removes the tree that stood in the southern road", async ({ page
   await page.goto("/greenvale-preview.html?test=1");
   await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
   const map = await page.evaluate(async () => await (await fetch("./assets/greenvale/map.json")).json());
-  expect(map.objects).toContainEqual(["birch2", 500, 1350]);
+  expect(map.objects).toContainEqual(["birch2", 600, 1300]);
+  expect(map.objects).toContainEqual(["birch2", 350, 1180]);
+  expect(map.objects).not.toContainEqual(["birch2", 500, 1350]);
+  expect(map.objects).not.toContainEqual(["birch2", 220, 1195]);
   expect(map.objects).not.toContainEqual(["birch2", 800, 1300]);
 });
 
@@ -352,4 +355,20 @@ test("Greenvale joystick pressure controls walking speed instead of jumping to f
   await page.mouse.up();
   expect(slowX - start).toBeGreaterThan(0);
   expect(fullX - fullStart).toBeGreaterThan((slowX - start) * 1.8);
+});
+
+
+test("Greenvale well collision leaves room to approach from the front and sides", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const checks = await page.evaluate(() => ({
+    stoneBase: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(900, 710),
+    frontApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(900, 735),
+    leftApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(850, 730),
+    rightApproach: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(950, 730)
+  }));
+  expect(checks.stoneBase).toBe(false);
+  expect(checks.frontApproach).toBe(true);
+  expect(checks.leftApproach).toBe(true);
+  expect(checks.rightApproach).toBe(true);
 });
