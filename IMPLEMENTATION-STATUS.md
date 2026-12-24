@@ -273,3 +273,12 @@ The order may change when dependencies or testing show a better approach. Each s
 - **Well:** The rendering-order correction lets nearby props overlap the well according to their actual ground position. The well sprite and collision dimensions are unchanged pending visual retest.
 - **Regression checks:** Added tests for player depth ordering and lantern/road passability.
 - **Status:** Awaiting browser tests and Android visual confirmation.
+
+
+### Run #34 — Depth sorting and lantern collision regression
+
+- **Result:** Failed. The Playwright job ran 15 tests: 14 passed and one failed. The GitHub Pages deployment job was skipped because the browser-check job failed.
+- **Commit tested:** `a4d49abe750c3642d473832c9fb8ff4ad80f13ae` — `Fix Greenvale depth sorting and road lantern collisions`.
+- **What passed:** The new player-depth-ordering test passed, along with the existing movement, map-loading, rendering and mobile-control checks.
+- **Failure cause:** The lantern collision implementation correctly reports that the player's proposed position overlaps the narrow lantern base as blocked (`canMoveTo` returns `false`). The new test mistakenly expected `true`, reversing the helper's meaning. This is a test assertion error, not evidence that the lantern collision itself is broken.
+- **Correction:** Change the lantern-base expectation to `false`; keep the road-centre expectation at `true`. Re-run all browser tests before publishing. The depth-sorting change is not yet deployed or manually verified on Android.

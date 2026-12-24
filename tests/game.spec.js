@@ -243,6 +243,6 @@ test("Greenvale street lanterns have narrow post collisions and do not block the
     lanternBase: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(747, 637),
     roadCentre: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(750, 720)
   }));
-  expect(checks.lanternBase).toBe(true);
+  expect(checks.lanternBase).toBe(false);
   expect(checks.roadCentre).toBe(true);
 });
