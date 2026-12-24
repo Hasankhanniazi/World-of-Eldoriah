@@ -344,3 +344,60 @@ The order may change when dependencies or testing show a better approach. Each s
 - Updated depth-order and layout tests to match the single-side market arrangement.
 - **Well artwork:** The hand-drawn Canvas replacement was rejected by the user as inconsistent with the village. A new standalone pixel-art well asset has been prepared as a candidate, but it has not yet been integrated. Do not treat the well as fixed until the replacement asset is added and visually approved.
 - **Status:** Changes await browser workflow validation and Android visual review.
+
+
+## Runs #40–#46 — Greenvale layout, replacement well and mobile movement
+
+### Run #40 — Reposition road-side scenery
+
+- **Result:** Passed. Browser checks and GitHub Pages deployment succeeded.
+- **Commit:** `cd2514aa56b941aa20a8c116dd1df88210a1a40d` — `Reposition Greenvale planters, tree and market stalls`.
+- **What changed:** Moved four planters farther onto grass; moved the birch tree away from the southern road; placed the five upright market-stall sprites in one row along the north edge of the central road.
+- **What it established:** The map-coordinate and depth-order regression checks passed. The user later reported that some stalls still overlapped house fronts and nearby props, so this layout was not yet accepted visually.
+
+### Runs #41–#42 — Upload the replacement well artwork
+
+- **Result:** Both runs passed, as reported by the user. These were asset-upload commits on the `greenvale-claude-art-integration` branch; deployment was not the purpose of these runs.
+- **Run #41:** Added the first uploaded copy under the generated filename `assets/greenvale/file_000000000670921187b4afc1ce1d643d.png`.
+- **Run #42:** Added the correctly named `assets/greenvale/well.png`.
+- **What they accomplished:** Made the user's replacement well artwork available in the repository. The generated-name copy was a duplicate and was removed in Run #44.
+
+### Run #43 — Integrate the replacement well and analogue joystick
+
+- **Result:** Passed. Browser tests and GitHub Pages deployment succeeded.
+- **Commit:** `a798402d0a167989dfbff3c01bf6b92081da8931` — `Integrate Greenvale well artwork and analogue joystick movement`.
+- **What changed:** Added the exact uploaded `well.png` to the main branch, replaced the rejected Canvas-drawn well with the uploaded pixel-art image, and added image-loading checks. Changed joystick input so small deflections move slowly and stronger deflections move faster; keyboard movement retains its normal speed.
+- **What it established:** Automated checks confirmed that the replacement image loads and that joystick pressure changes movement speed. The user still needed to confirm the new well's visual fit and analogue movement on Android.
+
+### Run #44 — Remove the duplicate well upload
+
+- **Result:** Passed, as reported by the user. The integration-branch browser workflow passed; deployment was intentionally skipped on that branch.
+- **Commit:** `5e49767569be1c27873f010b0165f29c101d61ec` — `Remove duplicate Greenvale well artwork upload`.
+- **What changed:** Deleted the incorrectly named duplicate PNG from `assets/greenvale/`. Kept the correctly named `well.png` used by the main branch and preview.
+
+### Run #45 — Include the well image in the Pages package
+
+- **Result:** Passed. Browser tests and GitHub Pages deployment succeeded.
+- **Commit:** `4f8fafa622f8eb723c1a1f3a87ca74dcc44184a0` — `Include replacement well artwork in Pages deployment`.
+- **What changed:** Added `assets/greenvale/well.png` to the workflow's website-file copy command. Before this correction, the preview code requested the image but the Pages package omitted it, causing the published preview to show `Could not load Greenvale: undefined`.
+- **What it fixed:** The deployed preview package now includes the replacement well asset. This resolved the missing-file cause; the user should continue using the same Greenvale preview URL.
+
+### Run #46 — Clear paths around trees, stalls and the well
+
+- **Result:** Passed. All 24 Playwright tests passed and GitHub Pages deployment succeeded.
+- **Commit:** `8786d70f59d0b2cec2fca0c4adf6c511015676bb` — `Clear Greenvale paths around trees, market and well`.
+- **Files changed:** `assets/greenvale/map.json`, `src/greenvale-preview.js`, `tests/game.spec.js`.
+- **What changed:**
+  - Moved two closely spaced birch trees to more separated map positions: (220,1195) to (350,1180), and (500,1350) to (600,1300).
+  - Repositioned the five stalls: fruit (530,690), vegetables (760,690), bread (1020,690), flowers (1120,690), and cloth (1400,650). All retain their upright source-art orientation.
+  - Moved the table and two barrels away from the vegetable stall's footprint.
+  - Reduced the well's collision rectangle from 72 × 36 to 48 × 14 map pixels, preserving a blocked stone base while opening more space to approach it.
+  - Updated the stall/tree coordinate checks and added a test confirming that the player can approach the well from the front and both sides without walking through its base.
+- **What it established:** All 24 browser tests passed, including the new well-approach test, and the updated preview deployed successfully.
+- **Manual verification still needed:** The automated tests confirm coordinates and collision rules, not the visual composition on a phone. The user should review the tree spacing, stall positions, well approach and nearby prop spacing in the live preview before this layout is accepted.
+- [Run #40 — road-side scenery repositioning](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51662554215)
+- [Run #43 — replacement well and analogue joystick](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51663996130)
+- [Run #44 — duplicate well asset cleanup](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51664557872)
+- [Run #45 — include well artwork in Pages deployment](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51665036985)
+- [Run #46 — tree, stall and well clearance](https://github.com/Hasankhanniazi/World-of-Eldoriah/actions/runs/51666452103)
+
