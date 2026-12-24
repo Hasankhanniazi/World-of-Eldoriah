@@ -265,3 +265,11 @@ The order may change when dependencies or testing show a better approach. Each s
 - **Result:** Passed. The integration-branch Playwright workflow completed successfully; deployment was intentionally skipped because the preview was not yet part of the live Pages site.
 - **What was verified:** The 1,800 × 1,400 map and all 1,366 scenery objects load; the atlas and cached scene are available; keyboard movement and mobile joystick release work; no browser page errors were reported.
 - **Next step:** Publish the preview as a separate page while keeping the existing home-page game unchanged. The preview still requires the user's visual and hands-on Android review before any decision to replace the main village.
+
+### Greenvale preview — depth sorting, well overlap and road-lantern corrections
+
+- **What changed:** Static ground remains cached, while visible props, buildings and trees are drawn in world Y order with the player inserted at the correct depth. This allows the player to pass behind foreground scenery and in front of scenery farther up the scene.
+- **Lanterns:** Collision is reduced from the full decorative sprite to a small post-base footprint. The lantern that sat in the middle of the central road has been moved to the road edge.
+- **Well:** The rendering-order correction lets nearby props overlap the well according to their actual ground position. The well sprite and collision dimensions are unchanged pending visual retest.
+- **Regression checks:** Added tests for player depth ordering and lantern/road passability.
+- **Status:** Awaiting browser tests and Android visual confirmation.

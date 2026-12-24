@@ -224,3 +224,25 @@ test("Claude Greenvale preview supports keyboard movement and mobile joystick re
   await page.mouse.up();
   await expect.poll(() => page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.snapshot().joystick.active)).toBe(false);
 });
+
+
+test("Greenvale preview draws the player between foreground and background scenery", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const order = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.depthOrder());
+  const playerIndex = order.indexOf("player");
+  expect(playerIndex).toBeGreaterThan(0);
+  expect(order.slice(0, playerIndex).some(name => name === "well" || name === "bench")).toBe(true);
+  expect(order.slice(playerIndex + 1).some(name => name === "stall_flower" || name === "stall_cloth")).toBe(true);
+});
+
+test("Greenvale street lanterns have narrow post collisions and do not block the road centre", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const checks = await page.evaluate(() => ({
+    lanternBase: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(747, 637),
+    roadCentre: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(750, 720)
+  }));
+  expect(checks.lanternBase).toBe(true);
+  expect(checks.roadCentre).toBe(true);
+});
