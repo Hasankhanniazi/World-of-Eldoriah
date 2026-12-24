@@ -287,6 +287,8 @@ test("Greenvale planters sit beside the central road, not on its centre line", a
   const planters = await page.evaluate(() => window.__ELDORIAH_PREVIEW_TEST__.planterLayout());
   expect(planters).toContainEqual([850, 650]);
   expect(planters).toContainEqual([950, 810]);
+  expect(planters).toContainEqual([1490, 340]);
+  expect(planters).not.toContainEqual([1455, 379]);
   expect(planters).not.toContainEqual([900, 670]);
   expect(planters).not.toContainEqual([900, 790]);
 });

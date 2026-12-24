@@ -312,3 +312,23 @@ The order may change when dependencies or testing show a better approach. Each s
 - Repositioned the five central market stalls along the north and south road edges. North-side stalls face south; south-side stalls are rotated to face north, toward the road.
 - Added regression checks for the replacement well rendering, planter positions, stall positions/orientations, the relocated tree and the corrected dry-bank test point.
 - **Status:** These changes are not considered complete or deployed until the browser workflow passes and the user verifies the updated preview on Android.
+
+
+### Run #37 — First Greenvale well and market layout validation
+
+- **Result:** Failed. The Playwright job ran 21 tests: 20 passed and one failed. Deployment was skipped.
+- **What passed:** The replacement well artwork check, pond and windmill checks, planter placement checks, stall placement/orientation checks and tree relocation check all passed.
+- **Failure cause:** The existing depth-order test expected one of the south-side stalls to be drawn after the player. With those stalls positioned at Y=800, they were still behind the player's starting depth. This was a layout/test interaction, not a rendering crash.
+- **Correction:** Move the south-side stalls farther down to Y=820. This also gives the road edge more clearance.
+
+### Run #38 — South stall clearance and full Greenvale regression
+
+- **Result:** Passed. All 21 Playwright tests passed and GitHub Pages deployment succeeded.
+- **What it established:** The pond test now confirms blocked water and a walkable dry bank; the windmill rotor remains passable while its base blocks entry; the custom well rendering, road-side planters, market stall positions/facing and relocated road tree all passed their regression checks. The deployment job completed successfully.
+- **Deployment:** Greenvale preview is updated on GitHub Pages. Android visual confirmation is still required for the artwork and layout.
+
+### Additional planter clearance review after Run #38
+
+- A full coordinate check found one more planter at (1455, 379) too close to a diagonal road. It has been moved to (1490, 340), on the grass beside the road.
+- Added a regression assertion so that planter cannot silently return to its old position.
+- **Status:** This last small map adjustment requires its own browser run and deployment before it is live.
