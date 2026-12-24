@@ -246,3 +246,28 @@ test("Greenvale street lanterns have narrow post collisions and do not block the
   expect(checks.lanternBase).toBe(false);
   expect(checks.roadCentre).toBe(true);
 });
+
+
+test("Greenvale pond blocks walking through water and has no trees planted inside it", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const checks = await page.evaluate(() => ({
+    pondCentre: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(110, 1310),
+    dryBank: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(110, 1230),
+    treesInsidePond: window.__ELDORIAH_PREVIEW_TEST__.pondTreeCount()
+  }));
+  expect(checks.pondCentre).toBe(false);
+  expect(checks.dryBank).toBe(true);
+  expect(checks.treesInsidePond).toBe(0);
+});
+
+test("Greenvale windmill blades remain passable while the mill building blocks entry", async ({ page }) => {
+  await page.goto("/greenvale-preview.html?test=1");
+  await expect.poll(() => page.evaluate(() => Boolean(window.__ELDORIAH_PREVIEW_TEST__))).toBe(true);
+  const checks = await page.evaluate(() => ({
+    rotorArea: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(180, 350),
+    buildingBase: window.__ELDORIAH_PREVIEW_TEST__.canMoveTo(180, 400)
+  }));
+  expect(checks.rotorArea).toBe(true);
+  expect(checks.buildingBase).toBe(false);
+});

@@ -282,3 +282,16 @@ The order may change when dependencies or testing show a better approach. Each s
 - **What passed:** The new player-depth-ordering test passed, along with the existing movement, map-loading, rendering and mobile-control checks.
 - **Failure cause:** The lantern collision implementation correctly reports that the player's proposed position overlaps the narrow lantern base as blocked (`canMoveTo` returns `false`). The new test mistakenly expected `true`, reversing the helper's meaning. This is a test assertion error, not evidence that the lantern collision itself is broken.
 - **Correction:** Change the lantern-base expectation to `false`; keep the road-centre expectation at `true`. Re-run all browser tests before publishing. The depth-sorting change is not yet deployed or manually verified on Android.
+
+
+### Run #35 — Correct lantern collision test and deploy depth sorting
+
+- **Result:** Passed, as confirmed by the user. Browser tests and Pages deployment succeeded.
+- **What it established:** The corrected lantern test now matches the collision helper's meaning; the depth-sorting and lantern changes are live. The user manually confirmed that character layering, lantern clearance and the previously reported movement issues are working.
+
+### New Greenvale feedback — pond, windmill and well
+
+- The user reports two trees visually inside the pond and no water collision, allowing the player to walk over the pond as if it were grass.
+- The user reports that the windmill's decorative rotor area blocks approach to the building. The windmill sprite currently has a broad lower-half collision rectangle; the proposed correction is a smaller building-footprint collision, leaving the rotor area passable.
+- The well still appears to have visually glitched or malformed bricks. Its atlas artwork has not yet been changed; request a close-up screenshot from the user before editing the sprite so the actual defect can be identified rather than guessed.
+- New regression coverage is being added for pond collision, tree placement and windmill collision. Do not mark these issues resolved until the browser workflow passes and the user retests the deployed preview.
