@@ -331,4 +331,5 @@ The order may change when dependencies or testing show a better approach. Each s
 
 - A full coordinate check found one more planter at (1455, 379) too close to a diagonal road. It has been moved to (1490, 340), on the grass beside the road.
 - Added a regression assertion so that planter cannot silently return to its old position.
-- **Status:** This last small map adjustment requires its own browser run and deployment before it is live.
+- **Run #39:** Passed. All 21 Playwright tests passed, including the additional planter-position assertion, and GitHub Pages deployment succeeded.
+- **What it established:** The remaining planter is now clear of the diagonal road in the map data; the complete preview build and deployment passed. The well and market artwork still require the user's visual confirmation on Android.
