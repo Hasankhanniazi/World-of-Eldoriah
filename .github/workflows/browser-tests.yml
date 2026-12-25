@@ -51,8 +51,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
+      - name: Check out main website source
         uses: actions/checkout@v4
+
+      - name: Check out Claude preview staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: greenvale-claude-art-integration
+          path: claude-preview-source
 
       - name: Prepare website files
         run: |
@@ -62,6 +68,16 @@ jobs:
           cp greenvale-preview.html greenvale-preview.css dist/
           mkdir -p dist/assets/greenvale
           cp assets/greenvale/map.json assets/greenvale/atlas.json assets/greenvale/atlas.png assets/greenvale/well.png dist/assets/greenvale/
+
+          # Publish Claude's original preview at its own URL, without merging
+          # its source files into the main game or replacing the existing preview.
+          mkdir -p claude-preview-extracted dist/claude-greenvale
+          unzip -q claude-preview-source/Greenvale-V3-updated.zip -d claude-preview-extracted
+          cp claude-preview-extracted/greenvale-preview.html dist/claude-greenvale/index.html
+          cp claude-preview-extracted/greenvale-preview.css dist/claude-greenvale/
+          cp -R claude-preview-extracted/src dist/claude-greenvale/src
+          cp -R claude-preview-extracted/assets dist/claude-greenvale/assets
+          sed -i 's|href="./index.html"|href="../index.html"|' dist/claude-greenvale/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
