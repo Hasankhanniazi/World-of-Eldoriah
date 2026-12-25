@@ -71,3 +71,22 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+  transfer-claude-zip:
+    name: Transfer Claude ZIP for review
+    if: github.ref == 'refs/heads/greenvale-claude-art-integration'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the uploaded ZIP
+        run: |
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/Hasankhanniazi/World-of-Eldoriah/greenvale-claude-art-integration/Greenvale-V3-updated.zip" \
+            --output Greenvale-V3-updated.zip
+          test "$(stat -c%s Greenvale-V3-updated.zip)" -eq 1475418
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: greenvale-claude-returned-zip
+          path: Greenvale-V3-updated.zip
+          if-no-files-found: error
+          retention-days: 1
